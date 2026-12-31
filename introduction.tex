@@ -1,0 +1,188 @@
+\section{Introduction}
+
+For a squarefree integer $n>1$, consider the divisor sum
+\begin{equation}\label{eq:hard}
+ \sum_{\substack{d\mid n\\d\le\sqrt n}}\mu(d)\log(n/d^2).
+\end{equation}
+Dividing by $\log n$ gives a weight equal to one on primes.
+By the complementary-subset identity \eqref{eq:complement}, this
+weight vanishes when the number of prime factors is odd and at least
+three. For each even count of at least six, both signs occur
+\cite[Theorem~1.2(e)]{Myers2026a}. To truncate an expansion by the
+number of prime factors without relying on cancellation, one needs to control the sum
+of the absolute values in the discarded layers.
+
+We ask how much the tail can be reduced by smoothing the cutoff
+exponent once and for all. There are two settings. In the first we
+average over integers with a prescribed factor count and then sum over
+counts. In the second we constrain two integers to add to the same even
+number and allow this number to vary with the truncation. The two
+problems have the same optimal constant. More precisely, for each
+fixed smoothing measure the two constants agree, and we can read their
+common value from the decay of its Fourier transform.
+
+\subsection{The smoothing measure and the simplex}
+Fix $0<\sigma<1/2$, put $\alpha=1/2-\sigma$ and let $\mathcal P_\sigma$
+be the symmetric Borel probability measures on $[-\sigma,\sigma]$.
+For $\nu\in\mathcal P_\sigma$ set
+\begin{equation}\label{eq:weight}
+ w(v)=\int (1+2s-2v)_+\,d\nu(s),\qquad
+ f(n)=\mu^2(n)\sum_{d\mid n}\mu(d)\,w\left(\frac{\log d}{\log n}\right)
+ \quad(n>1),
+\end{equation}
+where $u_+=\max(u,0)$. The point mass $\delta_0$ gives
+\eqref{eq:hard} divided by $\log n$ on squarefree integers.
+All logarithms are natural. We usually suppress the dependence on $\nu$.
+
+Write $[m]=\{1,\ldots,m\}$ and
+$\Delta_m=\{x\in(0,\infty)^m:\sum_i x_i=1\}$. Put
+\begin{align}
+ F_m(x)&=\sum_{A\subseteq[m]}(-1)^{|A|}
+ w\left(\sum_{i\in A}x_i\right),\label{eq:fm}\\
+ J_m&=\frac1{m!}\int_{\Delta_m}|F_m(x)|\,
+                \frac{dx}{x_1\cdots x_m},
+ \qquad I_K=\sum_{m\ge K}J_m.\label{eq:tails}
+\end{align}
+Here $dx=dx_1\cdots dx_{m-1}$ and integration over $\Delta_1$
+means evaluation at $1$. If $n=p_1\cdots p_m$ with distinct prime
+factors, then $f(n)=F_m(x)$ at $x_i=\log p_i/\log n$.
+The factor $1/m!$ accounts for the orderings of the primes.
+Section~\ref{sec:average} gives the precise limiting interpretation
+of $J_m$.
+
+We use the Fourier convention $\widehat h(t)=\int e^{itv}h(v)\,dv$.
+Define
+\begin{equation}\label{eq:index}
+ \phi(t)=\int e^{its}\,d\nu(s),\qquad
+ \lambda(t)=-\log|\phi(t)|,\qquad
+ a_\nu=\limsup_{t\to\infty}
+ \frac{\log\bigl(t/(1+\lambda(t))\bigr)}{\log\log t}.
+\end{equation}
+At a zero of $\phi$, the value of $\lambda$ is $+\infty$ and the
+numerator in the last expression is $-\infty$.
+For a sequence $Z$ in $[0,+\infty]$ let
+\begin{equation}\label{eq:scale}
+ T_K(Z)=(K!Z_K)^{1/K},\qquad
+ \mathcal R_K(Z)=\frac{T_K(Z)}{\ell_K},\qquad
+ \mathcal L(Z)=\limsup_{\substack{K\to\infty\\2\mid K}}\mathcal R_K(Z),
+\end{equation}
+where $\ell_K=\log\log K$ for $K\ge3$.
+The even orders are natural since $J_m=0$ for odd $m\ge3$.
+The constant in our results is the mean of an absolute difference,
+\[
+ \chi(t)=|1-e^{it}|,\qquad
+ \kappa=\frac1{2\pi}\int_0^{2\pi}\chi(t)\,dt=\frac4\pi .
+\]
+
+\begin{theorem}\label{thm:continuous}
+For every $\nu\in\mathcal P_\sigma$ the series $\sum_m J_m$
+converges, $1\le a_\nu\le\infty$, and
+\[
+ \mathcal L(J)=\mathcal L(I)=\kappa a_\nu .
+\]
+In addition, $T_K(J)$ tends to infinity through even $K$, and
+$T_K(I)$ tends to infinity through all integers.
+\end{theorem}
+
+The index in \eqref{eq:index} has a description in terms of ordinary
+derivatives. For $p\ge1$ let $\mathcal D_p$ be the class of measures
+with a density $u\in C_c^\infty(\mathbb R)$ for which some $A,B>0$
+satisfy
+\begin{equation}\label{eq:derivative}
+ \|u^{(j)}\|_\infty\le A B^j j![\log(e+j)]^{pj}
+ \qquad(j=0,1,\ldots).
+\end{equation}
+
+\begin{proposition}\label{prop:regularity}
+For $\nu\in\mathcal P_\sigma$ one has $\nu\notin\mathcal D_1$ and
+\[
+ a_\nu=\inf\{p>1:\nu\in\mathcal D_p\},\qquad \inf\varnothing=+\infty.
+\]
+\end{proposition}
+In particular $a_\nu=1$ means that \eqref{eq:derivative} holds
+for each $p>1$, with constants allowed to depend on $p$.
+For $a_\nu>1$ finite, membership at the endpoint can vary even
+among measures with strictly positive Fourier transforms
+(Proposition~\ref{prop:endpoints}).
+
+\subsection{Absolute correlations on a reflection line}
+Write $\mathbb P$ for the primes and set $e(n)=f(n)-\mathbf{1}_{\mathbb P}(n)$.
+Since $f(p)=1$ for primes $p$, this removes precisely the prime layer.
+We take $g=f$ or $g=e$, using the same $\nu$ in both factors.
+Let $\Omega(n)$ count prime factors with multiplicity.
+For even $N\ge12$ define
+\[
+ L=\log N,\qquad
+ C_2=\prod_{p>2}\left(1-\frac1{(p-1)^2}\right),\qquad
+ S(N)=2C_2\prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2}.
+\]
+Products indexed by $p$ here and below run over primes.
+Consider the normalized tail
+\begin{equation}\label{eq:Q}
+ Q_K^g(N)=\frac{L^2}{NS(N)}
+ \sum_{\substack{n+r=N,\ N/3\le n,r\le 2N/3\\
+                  \max(\Omega(n),\Omega(r))\ge K}}
+       |g(n)g(r)|.
+\end{equation}
+Pairs are ordered and common prime factors are allowed. We compare
+two ways of measuring the largest tail,
+\[
+ P_K^g=\limsup_{\substack{N\to\infty\\2\mid N}}Q_K^g(N),
+ \qquad M_K^g=\sup_{\substack{N\ge12\\2\mid N}}Q_K^g(N).
+\]
+
+\begin{theorem}\label{thm:arithmetic}
+For every $\nu\in\mathcal P_\sigma$ and for each $g\in\{f,e\}$,
+\[
+ \mathcal L(P^g)=\mathcal L(M^g)=\kappa a_\nu .
+\]
+The equalities hold in the extended nonnegative reals.
+\end{theorem}
+
+The upper bound for $M_K^g$ is uniform in $N$. The lower bound for
+$P_K^g$ follows by averaging in $N$ with $K$ fixed.
+In particular the theorem gives no lower bound for a prescribed
+even integer and makes no assertion about cancellation in the
+corresponding signed sum. For example, $Q_K^g(K!)=0$ for $K\ge4$.
+A contributing integer with at least $K$ prime factors would have to be
+squarefree and hence at least $(K+1)!$, since the $i$th prime is at least
+$i+1$. Thus even a growing choice of $N$ need not realize the upper limit.
+
+\subsection{Optimality and oscillation}
+When necessary we write $Z(\nu)$ to show the dependence of a sequence
+on the smoothing measure. In the next two statements $Z$ ranges over
+\begin{equation}\label{eq:six}
+                 J,\ I,\ P^f,\ P^e,\ M^f,\ M^e.
+\end{equation}
+\begin{corollary}\label{cor:optimum}
+For each of the six sequences in \eqref{eq:six},
+\[
+ \min_{\nu\in\mathcal P_\sigma}\mathcal L(Z(\nu))=\frac4\pi .
+\]
+The same measures attain all six minima, namely those with $a_\nu=1$.
+If the measure can be chosen separately at each even $K$,
+then
+\[
+ \inf_{\nu\in\mathcal P_\sigma} T_K(Z(\nu))\asymp_\sigma 1
+ \qquad(K\to\infty,\ 2\mid K).
+\]
+\end{corollary}
+
+\begin{corollary}\label{cor:oscillation}
+Given any positive function $H(K)\to\infty$, there exist a single
+$\nu\in\mathcal P_\sigma$ with a smooth density and a strictly increasing
+sequence of even integers $K_j$ such that $a_\nu=1$,
+$\phi(t)>0$ for $t\in\mathbb R$ and $\phi'(t)<0$ for $t>0$, and
+\[
+ T_{K_j}(Z)=o(H(K_j)),\qquad
+ \mathcal R_{K_j}(Z)\longrightarrow0
+\]
+simultaneously for all six sequences in \eqref{eq:six}.
+\end{corollary}
+
+Thus the limsup cannot in general be replaced by a limit, even along
+even orders. The vanishing lower limit concerns the normalization by
+$\log\log K$. Before this division the factorial roots diverge along
+even orders for each fixed measure, by Theorem~\ref{thm:continuous}
+and the comparison in \eqref{eq:avlower}.
+

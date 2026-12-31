@@ -1,0 +1,114 @@
+\subsection{Comparison with earlier work}
+
+\paragraph{Sieve weights and absolute differences.}
+Granville, Koukoulopoulos and Maynard \cite{GKM2021} study the effect
+of smoothing on moments of sieve weights. In our problem the order
+of a difference grows with the number of prime factors. Its absolute
+value is taken before averaging over the simplex. A useful way to see
+the order of differentiation is to let $B_x$ denote the density of
+the sum of independent uniform variables on $[-x_i/2,x_i/2]$.
+The truncated-power formula for this density
+\cite[Theorem~1, eq.~(2.7)]{Bradley} gives, for $m\ge2$,
+\[
+ B_x^{(m-2)}(s)=\frac{1}{\prod_i x_i}
+ \sum_{A\subseteq[m]}(-1)^{|A|}
+ \left(s+\frac12-\sum_{i\in A}x_i\right)_+ .
+\]
+The derivative here is continuous, including at the knots. If $X$
+is uniform on $\Delta_m$, its density relative to $dx$ is $(m-1)!$,
+and hence
+\[
+ \mathbb E_X\left|\int B_X^{(m-2)}(s)\,d\nu(s)\right|
+       =\frac{m!(m-1)!}{2} J_m .
+\]
+
+For the unsmoothed sum \eqref{eq:hard}, Myers
+\cite[Theorems~1.1 and~1.4, Lemma~5.2]{Myers2026a} gives a
+box-spline formula and a geometric upper bound for absolute mass.
+His limiting mass $A_m$, obtained by sending a lower cutoff on the
+logarithmic prime factors to zero after the integer-scale limit,
+equals $J_m(\delta_0)$. In the notation here his bound gives the
+rightmost inequality in
+\[
+ \frac{2}{\pi}
+ \le\liminf_{\substack{m\to\infty\\2\mid m}}J_m(\delta_0)^{1/m}
+ \le\limsup_{\substack{m\to\infty\\2\mid m}}J_m(\delta_0)^{1/m}
+ \le\frac{2\sqrt2}{3}.
+\]
+The first inequality follows from our single-frequency lower bound.
+Appendix~\ref{sec:geometric} proves it and gives the upper bound
+uniformly for $\nu\in\mathcal P_\sigma$ in place of $\delta_0$.
+Thus even the unsmoothed mass is summable, but its decay on the even
+layers cannot be faster than every geometric progression.
+
+\paragraph{Fourier decay.}
+The restriction on Fourier decay imposed by compact support goes
+back to Ingham \cite{Ingham1934}. The weights $t/[\log(e+t)]^p$
+and the corresponding derivative classes belong to the theory of
+ultradifferentiable functions \cite{JGS,Schindl}.
+We give the elementary equivalence needed here in
+Section~\ref{sec:regularity}. Our use of the threshold is to determine
+the leading constant in \eqref{eq:scale}. The constructions in
+Section~\ref{sec:examples} use summable convolution widths, as in
+\cite[Lemma~3.3]{Rainer2021}. Repeating a width yields the familiar
+product bounds of the type studied in
+\cite[Lemma~2.4 and Section~4]{JM}. Tlas \cite{Tlas} constructs
+compactly supported smooth functions with monotone Fourier transforms
+and two-sided stretched exponential bounds. Here a strictly decreasing
+transform is compatible with arbitrarily slow growth of factorial
+roots on a subsequence, while the limsup attains its minimum.
+
+\paragraph{Prime factors and correlations.}
+For a fixed number of prime factors, the passage from integer sums to
+simplex integrals away from the faces is standard. See, for example,
+Ford and Maynard \cite[Lemma~5.11]{FordMaynard}.
+In Section~\ref{sec:average} we give a proof including the faces.
+For upper bounds uniform in the number of factors, Pollack
+\cite[Corollary~3]{Pollack} gives a factorial estimate for
+nonnegative multiplicative weights in one variable.
+Henriot's polynomial-value estimates, with the corrected local
+densities \cite{Henriot,HenriotErr}, address correlations with a
+varying discriminant. Their constants depend on the growth
+parameters of the majorant. The factorial scale here requires
+control as the layer increases.
+
+Two recent preprints concern especially close weights.
+Hao \cite[Theorem~1.2 and Lemma~3.1]{Hao2026} proves
+geometrically weighted absolute moment estimates for moving
+cutoffs on specified samples, including a shifted-prime sample.
+For $\sigma\le1/10$ his Theorem~1.2 already gives a geometric tail
+for $f$ on those samples. Indeed on a squarefree even layer $m\ge2$,
+pairing complementary subsets gives $f(n)=\int 2b W_{1,b}(n)\,d\nu(s)$
+in his notation, where $b=1/2-|s|$. Here $2/5\le b\le1/2$, so one
+can integrate his bound (1.4) at $u=1$ with both the weight index
+and the moment order equal to one. The odd layers above one vanish.
+His proof of Lemma~3.1
+also gives a route to \eqref{eq:uniform-primes}, as explained below.
+We include an independent Euler product proof to track the leading
+constant in the arithmetic tail.
+Wakid \cite[Theorem~1.1, eq.~(8)]{Wakid2026} bounds geometric
+truncation errors for a composite correlation with a coprimality
+restriction and a small-prime cutoff. In \eqref{eq:Q} we allow
+shared primes and seek the exact constant at factorial scale.
+
+\subsection{Outline of the argument}
+For the lower bound, fixing $m-2$ small coordinates leaves an
+interval in which the entire support of a difference fits.
+One Fourier coefficient on this interval suffices. Integrating
+the other coordinates introduces $\kappa$ through the logarithmic
+average of $\chi$. Fourier inversion and an exponential weight on
+the simplex give the matching upper bound. An average of fixed
+arithmetic layers then supplies the lower bound on the reflection line.
+
+For the uniform upper bound we change frequency separately for
+each integer before summing over primes. The new phase of a prime
+depends only on the prime, $N$ and the new frequency. When one
+integer has few factors, we retain the phases on the other integer
+and sieve for its largest prime factor. When both have many factors,
+we either find a positive proportion of primes from a set of bounded
+weighted mass or specify two coprime divisors with more than $m$
+prime factors in total, where $m$ is the higher count.
+In the latter case the two factorial denominators make this part
+negligible. This division of the sum allows the sharp constant from
+the simplex to persist in the arithmetic bound.
+

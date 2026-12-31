@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+license: CC-BY-NC-ND-4.0
+message: "Please cite the research draft using the preferred citation below."
+title: "Absolute tails of smoothed Möbius divisor sums and logarithmic regularity"
+version: "0.1"
+authors:
+  - family-names: Zhang
+    given-names: Yutian
+    affiliation: Linearism Ltd
+keywords:
+  - Möbius divisor sums
+  - Fourier decay
+  - finite differences
+  - sieve methods
+preferred-citation:
+  type: unpublished
+  title: "Absolute tails of smoothed Möbius divisor sums and logarithmic regularity"
+  authors:
+    - family-names: Zhang
+      given-names: Yutian
+      affiliation: Linearism Ltd
+  year: 2026
+  version: "0.1"
+  notes: "Research draft v0.1, 31 December 2026, 24 pages."

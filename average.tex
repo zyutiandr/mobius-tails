@@ -1,0 +1,205 @@
+\section{A weighted average at fixed factor counts}\label{sec:average}
+
+For positive integers $m,j$, let
+\[
+ A_{m,j}(N)=
+ \sum_{\substack{n+r=N,\ N/3\le n,r\le 2N/3\\
+                 \Omega(n)=m,\ \Omega(r)=j}}
+ |f(n)f(r)|,
+ \qquad
+ w_N=\frac{NS(N)}{(\log N)^2}.
+\]
+The sum counts ordered pairs. Averaging over $N$ allows us to treat
+the two factor counts separately.
+
+\begin{proposition}\label{prop:fixedaverage}
+For each fixed $m,j\ge1$,
+\[
+ \lim_{X\to\infty}
+ \frac{\displaystyle\sum_{\substack{X<N\le 2X\\2\mid N}} A_{m,j}(N)}
+      {\displaystyle\sum_{\substack{X<N\le 2X\\2\mid N}} w_N}
+ =\frac{J_mJ_j}{3}.
+\]
+\end{proposition}
+
+We first establish the limiting measure for a single summand.
+Write $U=[1/3,4/3]$ and $D=\log X$.
+
+\begin{lemma}\label{lem:oneaverage}
+For each fixed $m\ge1$, the finite measures
+\[
+ \mu_{m,X}=\frac{D}{X}
+ \sum_{\substack{n/X\in U\\\Omega(n)=m}}|f(n)|\,\delta_{n/X}
+\]
+converge weakly on $U$ to $J_m\,du$. Restricting the sum to odd $n$
+gives the same limit.
+\end{lemma}
+
+\begin{proof}
+For $m=1$ this is the prime number theorem, since $f(p)=J_1=1$.
+Suppose $m\ge2$. Only squarefree integers contribute. For
+$n=p_1\cdots p_m$ with distinct prime factors, put
+$x_i=\log p_i/\log n$. Then $f(n)=F_m(x)$.
+Pairing subsets that differ in a single index and using the
+$2$-Lipschitz bound for $w$ gives
+\[
+ |F_m(x)|\le 2^m\min_i x_i .
+\]
+
+Fix $0<\eta<1/(2m)$. Let $E_m(X,\eta)$ be the mass in $\mu_{m,X}$
+from integers with least prime factor $r\le X^\eta$.
+Write $n=qp$, where $p$ is the
+largest prime factor. For each admissible $q$ we have
+$4X/(3q)\ge p\ge (X/3)^{1/m}$, so the prime counting bound gives
+$O_m(X/(qD))$ choices for $p$. The weight is $O_m(\log r/D)$.
+Summing over $r$ and allowing the other $m-2$ prime factors of $q$
+to range independently from $r$ to $2X$, we obtain
+\begin{equation}\label{eq:avboundary}
+ E_m(X,\eta)\ll_m \sum_{\substack{r\le X^\eta\\r\in\mathbb P}}
+ \frac{\log r}{rD}
+ \left(\sum_{\substack{r\le p\le 2X\\p\in\mathbb P}}\frac1p\right)^{m-2}
+ \ll_m \eta\bigl(1+\log(1/\eta)\bigr)^{m-2}.
+\end{equation}
+Indeed, partial summation gives $\sum_{p\le R}(\log p)/p\ll\log R$
+and bounds the inner sum by $O(1+\log(\log(2X)/\log r))$.
+The range $2^{-k-1}\eta<\log r/D\le2^{-k}\eta$ thus contributes
+$O_m(2^{-k}\eta(1+\log(1/\eta)+k)^{m-2})$ for each $k\ge0$.
+In particular, the even integers have vanishing mass, since for
+each fixed $\eta$ their least prime factor lies below the cutoff
+for all sufficiently large $X$.
+
+Now restrict to $p_i\ge X^\eta$ for every $i$. We sum over ordered
+prime tuples and divide by $m!$. We may allow repeated primes in
+this sum, retaining the tuple weight $|F_m(x)|$. Indeed, at most
+$\sum_{p\ge X^\eta}2X/p^2\ll X^{1-\eta}$ integers up to $2X$ have
+such a repeated prime factor. Each gives at most $m!$ tuples of
+bounded weight, so the normalized error tends to zero.
+
+Take $h\in C(U)$. With the first $m-1$ primes fixed, put
+\[
+ q=\prod_{i<m}p_i,\qquad z_i=\frac{\log p_i}{D},\qquad
+ y=1-\sum_{i<m}z_i,\qquad V=X/q=X^y .
+\]
+A contribution requires $V\ge 3X^\eta/4$, so $y\ge\eta-O(1/D)$.
+Since $u=p_m/V=n/X\in U$, the coordinates of $x$ differ from those
+of $(z_1,\ldots,z_{m-1},y)$ by $O_m(1/D)$. We may thus replace
+$|F_m(x)|$ by $|F_m(z_1,\ldots,z_{m-1},y)|$ with pointwise error
+$O_m(1/D)$. The prime number theorem gives
+\[
+ \frac{D}{X}
+ \sum_{\substack{p_m/V\in U\\p_m\ge X^\eta}} h(p_m/V)
+ =
+ \frac{1}{qy}\int_{U\cap[X^\eta/V,\infty)} h(u)\,du
+ +o_{\eta,h}(1/q).
+\]
+The additive error is uniform for $V\ge 3X^\eta/4$.
+Indeed, $\pi(cV)=(c+o(1))V/\log V$ uniformly for $c\in U$.
+Applying this at both endpoints gives the estimate for arbitrary
+subintervals of $U$, and uniform approximation by step functions
+gives the result for $h$. Since each $p_i$ lies in $[X^\eta,X^2]$
+for large $X$, the sum of $1/q$ over the relevant tuples is
+$O_{m,\eta}(1)$. Hence both errors contribute $o(1)$ in total.
+
+By partial summation and the prime number theorem,
+\[
+ \sum_{X^\eta\le p\le X^2}\frac1p\,\delta_{\log p/D}
+ \ \Longrightarrow\ \frac{dz}{z}
+ \qquad\text{on }[\eta,2].
+\]
+The corresponding $(m-1)$-fold product measures also converge weakly.
+Replacing the truncated integral by
+$\mathbf{1}_{y\ge\eta}\int_U h(u)\,du$ affects only a strip
+$|y-\eta|\ll 1/D$, with the contribution taken as zero when
+$V<3X^\eta/4$. On the strip $1/y$ is bounded for fixed $\eta$,
+and the strip has mass $o(1)$ since the limiting product measure
+gives zero mass to the hyperplane $y=\eta$.
+Consequently the truncated sum against $h$ converges to
+\[
+ \frac{1}{m!}\int_{\substack{x\in\Delta_m\\\min_i x_i\ge\eta}}
+ \frac{|F_m(x)|}{\prod_i x_i}\,dx
+ \int_U h(u)\,du .
+\]
+Letting $\eta\downarrow0$ and using \eqref{eq:avboundary} proves
+the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:fixedaverage}]
+In $U^2$ consider the region
+\[
+ E=\bigl\{(u,v)\in U^2\mid 1<u+v\le2,\quad
+ (u+v)/3\le u,v\le 2(u+v)/3\bigr\}.
+\]
+Its boundary has area zero. Slicing at $s=u+v$ gives
+$|E|=\int_1^2(s/3)\,ds=1/2$.
+The condition $2\mid n+r$ requires $n,r$ to be both odd or both even.
+By Lemma~\ref{lem:oneaverage} the pairs with both entries even
+have vanishing mass.
+Applying weak convergence of the product measures on $E$ gives
+\[
+ \frac{D^2}{X^2}\sum_{\substack{X<N\le2X\\2\mid N}}A_{m,j}(N)
+ \longrightarrow \frac{J_mJ_j}{2}.
+\]
+
+For odd $d$ put $h(d)=\mu^2(d)\prod_{p\mid d}(p-2)^{-1}$.
+Expanding the product in $S(N)$ gives
+\[
+ \sum_{\substack{12\le N\le Y\\2\mid N}}S(N)
+ =2C_2\sum_{\substack{d\le Y\\2\nmid d}}
+ h(d)\left\lfloor\frac{Y}{2d}\right\rfloor+O(1)
+ \sim Y .
+\]
+Indeed, after division by $Y$ the limit follows by dominated
+convergence from
+\[
+ C_2\sum_{2\nmid d}\frac{h(d)}d
+ =C_2\prod_{p>2}\left(1+\frac{1}{p(p-2)}\right)=1.
+\]
+Partial summation and $\log N\sim D$ uniformly on $(X,2X]$ give
+\[
+ \sum_{\substack{X<N\le2X\\2\mid N}}w_N
+ \sim\frac{3X^2}{2D^2}.
+\]
+Dividing the two estimates proves the proposition.
+\end{proof}
+
+Put $J_m^f=J_m$, $J_m^e=\mathbf{1}_{m\ge2}J_m$ and
+$A_g=\sum_{m\ge1}J_m^g$. Proposition~\ref{prop:geometric}
+ensures that $A_g$ is finite for every admissible kernel.
+We shall use a lower bound uniform in $\nu$.
+For $0<x<\alpha$ one has $F_2(x,1-x)=2x$. Consequently
+\begin{equation}\label{eq:uniform-J2}
+ A_g\ge J_2\ge \int_0^\alpha\frac{dx}{1-x}\ge\alpha
+ \qquad(g=f,e).
+\end{equation}
+
+\begin{corollary}\label{cor:avlower}
+For $g\in\{f,e\}$ and $K\ge2$,
+\begin{equation}\label{eq:avlower}
+ M_K^g\ge P_K^g\ge\frac{2A_gI_K-I_K^2}{3}
+ \ge\frac{A_g I_K}{3}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Fix $B\ge K$. In the average of $Q_K^g(N)$ over even $N\in(X,2X]$
+with weights $w_N$, retain only the terms with both factor counts
+at most $B$. The average is bounded above by the supremum of
+$Q_K^g(N)$ on the interval. Since $e$ vanishes on primes and agrees
+with $f$ on composite integers, Proposition~\ref{prop:fixedaverage}
+gives, on letting $X\to\infty$,
+\[
+ P_K^g\ge \frac13
+ \sum_{\substack{1\le m,j\le B\\\max(m,j)\ge K}}J_m^gJ_j^g .
+\]
+Now let $B\to\infty$. Since $\sum_{m\ge K}J_m^g=I_K$ for $K\ge2$,
+the sum tends to $A_g^2-(A_g-I_K)^2$. This proves
+\eqref{eq:avlower}, as $I_K\le A_g$.
+\end{proof}
+
+Taking $K$th roots after multiplication by $K!$ in
+\eqref{eq:avlower}, we obtain from Theorem~\ref{thm:continuous}
+\[
+ \mathcal L(M^g)\ge\mathcal L(P^g)\ge\mathcal L(I)=\kappa a_\nu .
+\]
+This proves the lower bound in Theorem~\ref{thm:arithmetic},
+including the case $a_\nu=+\infty$.

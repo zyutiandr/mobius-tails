@@ -1,0 +1,195 @@
+\section{Consequences of the uniform estimate}\label{sec:examples}
+
+\subsection{An exact average of the full tail}
+In the proof of Corollary~\ref{cor:avlower} a finite rectangle in the
+two factor counts sufficed. The uniform estimate now allows us to
+remove that truncation.
+
+\begin{corollary}\label{cor:fullaverage}
+If $a_\nu<\infty$, then for $K\ge2$ fixed and $g=f,e$ we have
+\[
+ \lim_{X\to\infty}
+ \frac{\displaystyle\sum_{\substack{X<N\le2X\\2\mid N}}w_NQ_K^g(N)}
+      {\displaystyle\sum_{\substack{X<N\le2X\\2\mid N}}w_N}
+ =\frac{2A_gI_K-I_K^2}{3}.
+\]
+\end{corollary}
+\begin{proof}
+Restrict both factor counts to be at most $B\ge K$.
+The discarded part of the weighted average is between zero and
+$M_{B+1}^g$. The uniform majorant for the levels in the proof of
+Theorem~\ref{thm:arithmetic} shows that this tends to zero as
+$B\to\infty$. For the retained part, take $X\to\infty$ first and
+apply Proposition~\ref{prop:fixedaverage} term by term.
+\end{proof}
+
+\subsection{A strictly decreasing Fourier transform}
+We use rescalings of the quadratic Askey function
+\cite[eq.~(5)]{BCP}. Its normalized density and transform are
+\begin{equation}\label{eq:askey}
+ h(x)=\tfrac32(1-|x|)_+^2,\qquad
+ \psi(t)=\frac{6(t-\sin t)}{t^3},\qquad\psi(0)=1.
+\end{equation}
+The formula follows by integration by parts. For $t>0$ one has
+$\psi(t)>0$ and
+\[
+ \psi'(t)=-6G(t)/t^4,\qquad
+ G(t)=(2+\cos t)t-3\sin t .
+\]
+The function $G$ and its first two derivatives vanish at zero, and
+$G'''(t)=t\sin t>0$ on $(0,\pi)$. For $t\ge\pi$ one has
+$G(t)\ge t-3>0$. Thus $\psi'(t)<0$ throughout $(0,\infty)$.
+Also $\psi(t)=1-t^2/20+O(t^4)$ near zero and $\psi(t)\sim6/t^2$
+at infinity. By continuity there is an absolute constant $A\ge1$
+such that
+\begin{equation}\label{eq:askey-bounds}
+ -\log\psi(t)\asymp\log(1+t^2),\qquad
+ \psi(t)\le A(1+|t|)^{-2}.
+\end{equation}
+
+For a sequence of positive widths $b_i$ with $\sum_i b_i\le\sigma$,
+let $\nu$ be the law of $\sum_i b_i X_i$, where the $X_i$ are
+independent with density $h$. The series converges absolutely.
+Its law belongs to $\mathcal P_\sigma$ and
+\[
+             \phi(t)=\prod_i\psi(b_i t)>0.
+\]
+Positivity follows from \eqref{eq:askey-bounds} and
+$\sum_i b_i^2<\infty$. Isolate one factor. The remaining product
+is positive, nonincreasing on the positive half-line and differentiable
+as the transform of a compactly supported probability measure. The
+product rule therefore gives $\phi'(t)<0$ for every $t>0$.
+For infinitely many widths, using any finite number of factors in
+\eqref{eq:askey-bounds} gives decay of arbitrary polynomial order,
+so Fourier inversion yields a smooth density.
+
+\begin{lemma}\label{lem:widths}
+Let $p\ge1$, $r\ge0$, with $p>1$ or $r>1$, and choose
+\[
+ b_i=\frac{c}{i(\log i)^p(\log\log i)^r}\qquad(i\ge16)
+\]
+with $c>0$ small enough that $\sum b_i\le\sigma$.
+For the resulting measure,
+\begin{equation}\label{eq:width-decay}
+ \lambda(t)\asymp_{c,p,r}
+ \frac{t}{(\log t)^p(\log\log t)^r}\qquad(t\to\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $n=\lfloor t/((\log t)^p(\log\log t)^r)\rfloor$. Then
+$t b_n\asymp_{c,p,r}1$, since $\log n\sim\log t$. By
+\eqref{eq:askey-bounds} we need to estimate
+$\sum_{i\ge16}\log(1+t^2b_i^2)$. For $16\le i\le n$ we have
+\[
+ 1\le b_i/b_n\le(n/i)^{1+p+r},
+\]
+using the decrease of $(\log x)/x$ and $(\log\log x)/x$ on
+$[16,\infty)$. The sum up to $n$ is bounded below by a positive
+constant times $n$ and above by a constant times
+$\sum_{i\le n}(1+\log(n/i))\ll n$. The remaining terms contribute
+$O(n)$ since $tb_i\ll n/i$ for $i>n$.
+\end{proof}
+
+\begin{proposition}\label{prop:endpoints}
+For each $p>1$ there are two measures in $\mathcal P_\sigma$ with
+$a_\nu=p$, both with smooth densities, positive Fourier transforms and
+$\phi'(t)<0$ for $t>0$. Exactly one of them belongs to $\mathcal D_p$.
+\end{proposition}
+\begin{proof}
+Take $r=0$ and $r=1$ in Lemma~\ref{lem:widths}.
+Both choices give $a_\nu=p$ by \eqref{eq:index}. Only the first
+satisfies \eqref{eq:regularity-decay} at $p$.
+\end{proof}
+
+\subsection{Uniform control on a block of factor counts}
+From now on let $\nu_0$ denote the measure of Lemma~\ref{lem:widths}
+with $p=1$, $r=2$ and $\sum b_i=\sigma/2$.
+It has $a_{\nu_0}=1$. Convolve it with any probability measure in
+$\mathcal P_{\sigma/2}$ to obtain $\nu$. Since
+$|\phi|\le|\widehat{\nu_0}|$, we have $a_\nu\le1$, and
+Theorem~\ref{thm:continuous} gives equality. In particular the
+minimum in Corollary~\ref{cor:optimum} follows from the two main
+theorems. To understand the dependence on $K$, we single out a
+finite group of additional widths.
+
+\begin{lemma}\label{lem:block}
+Suppose the additional convolution contains $2K$ copies of the
+density \eqref{eq:askey} scaled to width $\rho/(2K)$, with
+$0<\rho\le\sigma/2$ and $2\sqrt A/\rho\le(\log K)^2$.
+Then for all sufficiently large $K$, uniformly in the remaining
+convolution factors and for each $Z$ in \eqref{eq:six},
+\[
+                    T_K(Z)\ll_\sigma 1+\log(1/\rho).
+\]
+The convolution of the remaining factors may be any symmetric probability
+measure supported on $[-(\sigma/2-\rho),\sigma/2-\rho]$, including
+$\delta_0$ when $\rho=\sigma/2$.
+\end{lemma}
+\begin{proof}
+Equations \eqref{eq:avlower} and \eqref{eq:uniform-J2} give, uniformly in $\nu$,
+\[
+ J_K\le I_K\le(3/\alpha)P_K^g\le(3/\alpha)M_K^g
+ \qquad (g=f,e,\ K\ge2).
+\]
+It suffices to bound $M_K^g$. For $K\le m\le2K$, the selected group alone gives
+\[
+ |\phi(t)|\le\min\{1,(B/t)^{4K}\},\qquad
+ B=2\sqrt A K/\rho,\qquad t>0 .
+\]
+Thus \eqref{eq:envelope} holds and $m\le B\le m(\log m)^2$.
+By Proposition~\ref{prop:uniform-coarse},
+\[
+ \sum_{K\le m\le 2K}\sup_N U_m^g(N)
+ \le \sum_{K\le m\le2K}\frac{(C(1+\log(1/\rho)))^m}{m!}
+ \le 2\frac{(C(1+\log(1/\rho)))^K}{K!}
+\]
+for large $K$, since $\log(1/\rho)=O(\ell_K)$.
+For $m>2K$ we use \eqref{eq:envelope} with $B=m(\log m)^2$.
+Indeed, $|\phi(t)|\le|\widehat{\nu_0}(t)|$ for every $t$ and
+$a_{\nu_0}=1$, so the argument after \eqref{eq:envelope} with $d=2$
+gives a threshold depending only on $\nu_0$. We do not extrapolate
+the power $4K$ from the finite group to unbounded $m$. A second application of
+Proposition~\ref{prop:uniform-coarse} gives
+\[
+ \sum_{m>2K}\sup_N U_m^g(N)
+ \le \sum_{m>2K}\frac{(C'\ell_m)^m}{m!}
+ \ll\frac{(C'\ell_{2K})^{2K}}{(2K)!}.
+\]
+After multiplication by $K!$ and extraction of the $K$th root,
+this last contribution is $O(\ell_K^2/K)$, as
+$K!/(2K)!\le K^{-K}$. This proves the lemma.
+\end{proof}
+
+
+\begin{proof}[Completion of the proof of Corollary~\ref{cor:optimum}]
+With $\rho=\sigma/2$ the preceding lemma supplies the upper bound
+for the infimum at order $K$. For the lower bound take an arbitrary
+$\nu\in\mathcal P_\sigma$ and fix $\delta=\alpha/2$.
+Since $\int_K^{2K}dt/t^2=1/(2K)$, \eqref{eq:log-integral} gives
+a point $t\in[K,2K]$ with $\lambda(t)\le\pi\sigma K$.
+For any even $K\ge4$, \eqref{eq:single-frequency} now gives
+\[
+ T_K(J)\ge e^{-\pi\sigma}K^{-2/K}U(\delta)^{1-2/K}.
+\]
+This bound is independent of the measure and has positive limit.
+The inequalities $I_K\ge J_K$, \eqref{eq:avlower} and
+\eqref{eq:uniform-J2} give the other five bounds.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:oscillation}]
+Let $\rho_j=\sigma 2^{-j-1}$ for $j\ge1$.
+Choose strictly increasing even integers $K_j$ with
+\[
+  \ell_{K_j}\ge j^2,\qquad H(K_j)\ge j^2,\qquad
+  2\sqrt A/\rho_j\le(\log K_j)^2 .
+\]
+Convolve $\nu_0$ with all the groups of $2K_j$ factors of widths
+$\rho_j/(2K_j)$. Since $\sum_j\rho_j=\sigma/2$, this defines
+a single admissible measure. The assertions about its density and
+its Fourier transform follow from the discussion after
+\eqref{eq:askey-bounds}. We have $a_\nu=1$ by comparison with
+$\nu_0$. Applying Lemma~\ref{lem:block} separately to each group
+gives $T_{K_j}(Z)\ll_\sigma 1+j$ simultaneously for all six sequences.
+Dividing by $H(K_j)$ or by $\ell_{K_j}$ proves the claim.
+\end{proof}
+

@@ -1,0 +1,611 @@
+\section{An estimate over primes at all frequencies}\label{sec:uniform}
+
+We turn to the upper bound in Theorem~\ref{thm:arithmetic}.
+Our aim is to estimate each level of the arithmetic sum uniformly in
+the even integer $N$. Only pairs for which one integer has few prime factors compared
+with the other can contribute at the scale of our upper bound. On the
+side with more prime factors we keep the oscillatory factors in the
+Fourier bound until after summing over primes. The following estimate
+retains the mean $\kappa$ of $\chi$ even when the frequency varies
+with both $N$ and the level.
+
+\begin{lemma}\label{lem:uniform-primes}
+For $u>0$ and $v\in\mathbb R$, put
+\[
+ D(u,v)=\sum_{p\in\mathbb P}\frac{\chi(v\log p)}{p^{1+u}}.
+\]
+There is an absolute constant $C$ such that
+\begin{equation}\label{eq:uniform-primes}
+ D(u,v)\le
+ \min\left\{C\frac{|v|}{u},\
+       \kappa\log\left(1+\frac{|v|}{u}\right)+C\right\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The first estimate follows from $\chi(x)\le |x|$ and
+\begin{equation}\label{eq:uniform-logder}
+ \sum_p\frac{\log p}{p^{1+u}}
+ \le -\frac{\zeta'}{\zeta}(1+u)\ll\frac1u .
+\end{equation}
+The last bound follows from the simple pole at $1$ for small $u$,
+exponential decay of the Dirichlet series as $u\to\infty$, and
+continuity on compact subintervals of $(0,\infty)$.
+
+For the second estimate we first show that
+\begin{equation}\label{eq:uniform-zeta}
+ |\zeta(1+u+it)|\gg\frac1{u+|t|}
+ \qquad (0<u\le1,\ t\in\mathbb R).
+\end{equation}
+Applying $3+4\cos x+\cos(2x)=2(1+\cos x)^2\ge0$ to the prime
+powers in the logarithm of the Euler product gives
+\begin{equation}\label{eq:uniform-positive}
+ 1\le \zeta(1+u)^3|\zeta(1+u+it)|^4|\zeta(1+u+2it)|.
+\end{equation}
+If $\zeta(1+it)=0$ for some fixed $t\ne0$, the right hand side
+would be $O_t(u)$ as $u\downarrow0$. Thus $(s-1)\zeta(s)$, with
+value $1$ at $s=1$, has positive minimum modulus on each compact
+rectangle $1\le\Re s\le2$, $|\Im s|\le T_0$. This proves
+\eqref{eq:uniform-zeta} for bounded $t$.
+
+Write $T=|t|\ge3$. Uniformly for $1\le\beta\le2$ we have
+\[
+ |\zeta(\beta+it)|\ll\log T,\qquad
+ |\zeta'(\beta+it)|\ll(\log T)^2.
+\]
+Indeed, with $X=\lceil T\rceil$ we use the identity
+\[
+ \zeta(s)=\sum_{n\le X}n^{-s}+\frac{X^{1-s}}{s-1}
+          -s\int_X^\infty \{x\}x^{-s-1}\,dx,
+\]
+where $\{x\}$ denotes the fractional part. Partial summation gives
+this identity for $\Re s>1$, and the integral gives continuation
+to $\Re s>0$. With $X$ held fixed in differentiating, the last term
+and its derivative on the indicated segment are $O(1)$ and
+$O(1+\log X)$, respectively. The finite sum and its derivative
+give the stated bounds. Using the upper bound at height $2t$ in
+\eqref{eq:uniform-positive} gives
+\[
+ |\zeta(1+u+it)|\gg u^{3/4}(\log T)^{-1/4}.
+\]
+For $u\ge T^{-1}$ this is at least a constant times
+$T^{-3/4}(\log T)^{-1/4}$. For $0<u<T^{-1}$ we move horizontally
+from $1+T^{-1}+it$ to $1+u+it$. The change is at most
+$O(T^{-1}(\log T)^2)=o(T^{-3/4}(\log T)^{-1/4})$.
+This proves \eqref{eq:uniform-zeta} for large $T$, and the
+compact argument covers the remaining range.
+
+Direct integration of the cosine coefficients gives the absolutely
+convergent expansion
+\[
+ \chi(x)=\kappa\sum_{h\ge1}c_h(1-\cos(hx)),\qquad
+ c_h=\frac{2}{4h^2-1}.
+\]
+Here $\sum_h c_h=1$ by telescoping and $\sum_h c_h\log h<\infty$.
+Each summand is nonnegative. For $0<u\le1$ we can therefore add
+the higher prime powers to obtain
+\begin{align*}
+ \sum_p\frac{1-\cos(hv\log p)}{p^{1+u}}
+ &\le \sum_p\sum_{r\ge1}
+       \frac{1-\cos(rhv\log p)}{r p^{r(1+u)}}\\
+ &=\log\zeta(1+u)-\log|\zeta(1+u+ihv)|\\
+ &\le \log(1+h|v|/u)+O(1).
+\end{align*}
+The last inequality uses \eqref{eq:uniform-zeta} and
+$\zeta(1+u)\ll1/u$. Summing against $\kappa c_h$ and using
+$\log(1+hx)\le\log h+\log(1+x)$ for $x\ge0$ gives the desired
+coefficient. For $u\ge1$ the bound $D(u,v)\le2\sum_p p^{-2}$
+suffices.
+\end{proof}
+
+Another way to see the second bound in \eqref{eq:uniform-primes}
+is to start with the estimate in the proof of
+\cite[Lemma~3.1]{Hao2026},
+\[
+ \sum_{p\le X}\frac{1-\cos(y\log p)}p
+ \le \log(1+|y|\log X)+O(1).
+\]
+For $0<u\le1$ take $X=\lfloor\exp(1/u)\rfloor$ (bounded $X$ being trivial)
+and sum this bound at $y=hv$
+against $\kappa c_h$. On $p\le X$ we can discard the factor $p^{-u}$
+by positivity. The remaining tail is at most
+$2u\sum_p(\log p)/p^{1+u}\ll1$ by \eqref{eq:uniform-logder}.
+
+\subsection{A common Fourier variable}
+
+For an integer $m$ and a real parameter $B\ge m$, consider the
+condition
+\begin{equation}\label{eq:envelope}
+ |\phi(t)|\le\min\{1,(B/t)^m\}\qquad(t>0).
+\end{equation}
+If $a_\nu<\infty$, then for every fixed $d>a_\nu$ this holds
+with $B=m(\log m)^d$ for all sufficiently large $m$. Indeed,
+$a_\nu\ge1$ by Theorem~\ref{thm:continuous}. Fix $a_\nu<b<d$.
+By the definition of $a_\nu$ we have
+$\lambda(t)\ge t/(2(\log t)^b)$ for all sufficiently large $t$.
+For $t=B e^y$ with $y\ge0$,
+\[
+ \frac{t}{(\log t)^b}\gg_b\frac{B e^{y/2}}{(\log B)^b}.
+\]
+Since $B/(m(\log B)^b)\to\infty$ and $y e^{-y/2}$ is bounded,
+we obtain $\lambda(t)\ge my$ uniformly for $y\ge0$. For $t\le B$
+we use $|\phi(t)|\le1$.
+
+We will also need bounds for individual levels at which
+\eqref{eq:envelope} holds with a different choice of $B$.
+Fix $C_0>0$. Until the final choice of $B$, we assume only
+\eqref{eq:envelope} and
+\begin{equation}\label{eq:uniform-range}
+ m\le B\le m(\log m)^{C_0}.
+\end{equation}
+All the estimates below are uniform in such $B$ and in even
+$N\ge12$. The constants in polynomial factors $m^C$ may depend
+on $C_0$ and may change from line to line.
+
+Call $[N/3,2N/3]$ the central interval, and set
+\[
+ x_p=\frac{\log p}{L},\qquad
+ v_p=\min\{1,2B x_p\}\quad(p\in\mathbb P),\qquad
+ V_m(z)=\min\{1,(2B/z)^m\}\quad(z>0).
+\]
+By Fourier inversion in \eqref{eq:fourierH}, for $y\in\Delta_j$ with $j\ge2$,
+\[
+ |F_j(y)|\le\frac2\pi\int_0^\infty
+       |\phi(t)|\prod_{i=1}^j\chi(t y_i)\,\frac{dt}{t^2}.
+\]
+Let $s$ be a squarefree integer in the central interval with
+$2\le j=\Omega(s)\le m$. Then $f(s)=e(s)=F_j(y)$ for
+$y_i=\log p_i/\log s$, where $p_1,\ldots,p_j$ are its prime
+factors. For each $s$ separately put $b_s=\log s/L$ and change
+variables by $t=b_s z$. We have $1/2\le b_s\le1$,
+$t y_i=z x_{p_i}$ and $dt/t^2=b_s^{-1}dz/z^2$. Thus
+\begin{equation}\label{eq:uniform-common}
+ |g(s)|\le C\int_0^\infty V_m(z)
+       \prod_{p\mid s}\chi(z x_p)\,\frac{dz}{z^2}
+       \qquad(g=f,e).
+\end{equation}
+For a fixed $N$ and $z$, the phase of a prime is now the same in
+every integer containing it.
+
+For either $g$ and every squarefree $s$ in the central interval
+with $1\le j=\Omega(s)\le m$ we also have
+\begin{equation}\label{eq:majorant}
+ |g(s)|\le C\,2^j\prod_{p\mid s}v_p .
+\end{equation}
+For $j\ge2$ bound each factor $\chi(z x_p)$ by $zv_p$ on
+$(0,1]$, by $2v_p$ on $[1,2B]$, and by $2v_p z/(2B)$ on
+$[2B,\infty)$. On the last interval the power of $z/(2B)$
+after multiplication by $V_m(z)$ is $j-m\le0$.
+On the first interval $\int_0^1 z^{j-2}\,dz\le1$.
+For a prime $s$ we have $v_s=1$, $f(s)=1$ and $e(s)=0$.
+Both weights vanish on integers divisible by a prime square.
+
+\section{Two sieve estimates for the central interval}\label{sec:sieve}
+
+The first estimate will leave the largest prime factor of one
+integer free and retain the weights $v_q$ on the other integer.
+The second will prescribe divisors of both integers. We give the
+sieve argument to make the uniformity in the prescribed divisors
+explicit.
+
+We use the elementary estimates, valid for $z\ge2$,
+\begin{equation}\label{eq:uniform-elementary}
+ \sum_{q\le z}\frac{\log q}{q}\le 2\log z,\qquad
+ \prod_{q\le z}(1-1/q)^{-1}\asymp\log z,\qquad
+ \sum_{q\le z}\frac1q=\log\log z+O(1),
+\end{equation}
+where $q$ runs over primes. The first follows by counting the
+prime factors of $\lfloor z\rfloor!$ and using
+$\lfloor z/q\rfloor\ge z/(2q)$ for $q\le z$. Expanding the
+product gives the harmonic sum up to $z$ as a lower bound.
+For the upper bound compare its logarithm with
+$\log\zeta(1+1/\log z)$. The excess from the first powers is
+at most $(\log z)^{-1}\sum_{q\le z}(\log q)/q$, and the higher
+powers contribute $O(1)$. This gives the product estimate,
+whose logarithm yields the last assertion.
+
+\begin{lemma}\label{lem:uniform-sieve}
+Let $Y\ge2$ and $1\le z\le Y^{1/200}$. For each prime $q\le z$
+forbid $\rho_q$ residue classes modulo $q$, where $0\le\rho_q\le2$
+and $\rho_q<q$. For some absolute $C$, the number of integers in any
+interval of length $Y$ avoiding all the forbidden classes is at most
+\[
+ C Y\prod_{q\le z}(1-\rho_q/q).
+\]
+\end{lemma}
+
+\begin{proof}
+We may assume $z\ge2$. Let $P$ be the product of the primes
+$q\le z$ with $\rho_q>0$. On the divisors of $P$ define
+multiplicative functions by
+\[
+ g_0(q)=\rho_q/q,\qquad h(q)=g_0(q)/(1-g_0(q)).
+\]
+Put $U=Y^{1/16}$ and $G=\sum_{r\mid P,\,r\le U}h(r)$.
+Under the probability distribution proportional to $h(r)$ on
+all divisors of $P$, each prime $q\mid P$ is selected independently
+with probability $g_0(q)$. Hence
+\[
+ \mathbb E\log r=\sum_{q\mid P}g_0(q)\log q\le4\log z.
+\]
+Since $4\log z/\log U\le64/200<1/2$, Markov's inequality gives
+$G\ge\frac12\prod_{q\mid P}(1+h(q))$.
+
+For $r,s\mid P$ set
+\[
+ y_r=\frac{\mu(r)h(r)\mathbf{1}_{r\le U}}{G},\qquad
+ \xi_s g_0(s)=\sum_{\substack{r\mid P\\s\mid r}}\mu(r/s)y_r.
+\]
+Then $\xi_1=1$, $\xi_s=0$ for $s>U$, and
+$|\xi_s|\le 1/g_0(s)\le s$. By inversion,
+$\sum_{s\mid P,\,r\mid s}\xi_s g_0(s)=y_r$.
+For an integer $k$ let $I_s(k)$ indicate that $k$ belongs to a
+forbidden class for every prime dividing $s$. The square
+$(\sum_{s\mid P}\xi_s I_s(k))^2$ majorizes the indicator of
+survival. Write $[s,t]$ for the least common multiple and $(s,t)$
+for the greatest common divisor. The Chinese remainder theorem
+gives the coefficient of $Y$ in the sum of this square as
+\[
+ \sum_{s,t\mid P}\xi_s\xi_t g_0([s,t])
+   =\sum_{r\mid P}\frac{y_r^2}{h(r)}
+   =\frac1G ,
+\]
+where we used $1/g_0((s,t))=\sum_{r\mid(s,t)}1/h(r)$.
+There are at most $[s,t]$ residue classes for $I_s I_t$, so the
+total error is $O(\sum_{s,t\le U}st[s,t])=O(U^6)$.
+For odd primes the ratio $(1-2/q)/(1-1/q)^2$ equals
+$1-1/(q-1)^2$, whose product is positive. Thus
+\eqref{eq:uniform-elementary} and $\rho_2\le1$ give
+$\prod_{q\le z}(1-\rho_q/q)\gg(1+\log z)^{-2}$.
+This absorbs $U^6=Y^{3/8}$ and completes the proof.
+\end{proof}
+
+Two consequences of \eqref{eq:uniform-elementary} will be useful.
+First, splitting at $q=N^{1/(2B)}$ gives
+\begin{equation}\label{eq:uniform-vsum}
+ \sum_{q\le N}\frac{v_q}{q}\le \log(2B)+O(1).
+\end{equation}
+The lower part is bounded by the first estimate in
+\eqref{eq:uniform-elementary}, and the upper part by the last.
+If the splitting point is less than $2$, then
+$\log L\le \log(2B)+O(1)$ suffices.
+Second, for even $N$ we have
+\begin{equation}\label{eq:uniform-product}
+ \prod_{q\le z}\left(1-\frac{2-\mathbf{1}_{q\mid N}}q\right)
+ \ll\frac{S(N)}{(1+\log z)^2}\qquad(z\ge1).
+\end{equation}
+Indeed, for odd $q\mid N$ the ratio to $1-2/q$ is
+$(q-1)/(q-2)$, and at $2$ the factor is $1/2$ when present.
+Omitting any set of at most $2m$ primes from the product on the
+left costs at most $m^C$ for $m\ge2$. This follows by bounding
+the logarithm of the loss by a constant times the sum of the
+reciprocals of those primes, which is $O(\log m)$.
+
+\begin{lemma}\label{lem:uniform-one}
+Let $a$ be squarefree with $\Omega(a)=m-1$. Call a prime $p$
+admissible for $a$ if $n=ap$ is squarefree, $p$ is its largest
+prime factor, and both $n$ and $r=N-ap$ are in the central
+interval. For all sufficiently large $m$,
+\begin{equation}\label{eq:uniform-one}
+ \sum_{p\ \mathrm{admissible\ for}\ a}
+       \prod_{q\mid N-ap}v_q
+ \ll m^3 B\frac{NS(N)}{aL^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Assume there is an admissible prime and put $Y=N/a$. Each such
+prime lies in $[Y/3,2Y/3]$ and satisfies $p\ge m+1$ since $ap$
+has $m$ distinct prime factors. Also
+$\log Y\ge\log p\ge(\log n)/m\ge L/(2m)$.
+Put $z=Y^{1/200}$. For large $m$ we have $Y/3>z$.
+
+Sieve an integer variable $k$ representing the prime $p$.
+For each $q\le z$ forbid the zero class. If $q\nmid Na$, also
+forbid the class $ak\equiv N\pmod q$ with probability $1-v_q$,
+independently for different $q$. This second class is distinct
+from zero and $q$ is odd. An admissible prime $p$ avoids every
+zero class, so its probability of survival is
+\[
+ \prod_{\substack{q\le z,\ q\nmid Na\\q\mid N-ap}}v_q
+ \ \ge\ \prod_{q\mid N-ap}v_q .
+\]
+In particular, a prime dividing both $a$ and $N$ divides $N-ap$
+for every $p$. Omitting its weight only increases the upper bound.
+
+For each realization of the forbidden classes, enlarge the set of
+surviving admissible primes to all surviving integers in $[0,Y]$.
+This interval has length $Y$, as required for the chosen $z$ in
+Lemma~\ref{lem:uniform-sieve}. Apply that lemma and take expectations.
+By independence the expected product has factor $1-1/q$ for
+$q\mid Na$ and $1-(2-v_q)/q$ otherwise. Relative to the product
+in \eqref{eq:uniform-product}, the primes dividing $a$ but coprime
+to $N$ cost at most $m$. Indeed, the $i$th such prime $q_i$ is at
+least $i+2$, so the product of $(q_i-1)/(q_i-2)$ is bounded by
+$\prod_{i=1}^{m-1}(i+1)/i=m$. The remaining increase is at most
+\[
+ \prod_{\substack{q\le z\\q\nmid Na}}
+     \left(1+\frac{v_q}{q-2}\right)
+ \le \exp\left(1+\sum_{q\le N}\frac{v_q}{q}\right)
+ \ll B
+\]
+by \eqref{eq:uniform-vsum}. Here the extra term $1$ in the exponent
+bounds the sum of $1/(q-2)-1/q$ over odd primes, by telescoping over
+all odd integers $q\ge3$ and using $v_q\le1$.
+Finally $\log z\ge L/(400m)$, which gives \eqref{eq:uniform-one}.
+\end{proof}
+
+\begin{lemma}\label{lem:uniform-two}
+Let $a,b$ be coprime squarefree integers with
+$\Omega(a),\Omega(b)\le m$ and $ab\le N^{3/5}$.
+The number of ordered pairs $n+r=N$ in the central interval
+with $a\mid n$, $b\mid r$ and
+\begin{equation}\label{eq:uniform-small}
+ q\in\mathbb P,\quad q\le N^{1/(1000m)},\quad q\mid nr
+ \quad\Longrightarrow\quad q\mid ab
+\end{equation}
+is $\ll m^4 NS(N)/(abL^2)$ for $m\ge2$.
+\end{lemma}
+
+\begin{proof}
+The two divisibilities give a single progression $n=n_0+abk$.
+Cover the possible $k$ by an interval of length $Y=N/(ab)$.
+Here $Y\ge N^{2/5}$, so $z=N^{1/(1000m)}\le Y^{1/200}$.
+For $q\le z$ with $q\nmid ab$, exclude the classes in which
+$n\equiv0$ or $n\equiv N\pmod q$. They coincide exactly when
+$q\mid N$. In particular \eqref{eq:uniform-small} excludes the
+common class even for $q\mid N$ with $q\nmid ab$.
+For $q\mid ab$ impose no restriction.
+Lemma~\ref{lem:uniform-sieve} and \eqref{eq:uniform-product}
+give the result. The $i$th omitted odd prime is at least $i+2$.
+Omitting these factors and possibly the factor at $2$ costs at most
+$2\prod_{i=1}^{2m}(1+2/i)\ll m^2$, and $\log z=L/(1000m)$
+costs at most another factor $O(m^2)$ relative to $L$ in the sieve bound.
+\end{proof}
+
+\section{Uniform bounds for the arithmetic levels}\label{sec:levels}
+
+For $g=f,e$ define the contribution at level $m$ by
+\[
+ U_m^g(N)=\frac{L^2}{NS(N)}
+ \sum_{\substack{n+r=N,\ N/3\le n,r\le2N/3\\
+                 \max(\Omega(n),\Omega(r))=m}}
+       |g(n)g(r)|.
+\]
+Thus $Q_K^g(N)=\sum_{m\ge K}U_m^g(N)$.
+We restrict to squarefree $n,r$ throughout, since all other
+terms vanish. On a nonempty level $L\ge m\log2$. By symmetry
+it suffices to estimate the contribution with
+$\Omega(n)=m$ and $\Omega(r)=j\le m$, at a cost of at most a
+factor of two.
+
+Write $n=ap$ with $p$ the largest prime factor of $n$.
+Suppose $G(a)\ge0$ is an upper bound for $|g(ap)|$ for every
+admissible $p$ in Lemma~\ref{lem:uniform-one}.
+For $1\le J\le m$, the normalized contribution with
+$\Omega(n)=m$ and $\Omega(r)\le J$ is at most
+\begin{equation}\label{eq:uniform-reduce}
+ C m^C 2^J
+ \sum_{\substack{a\le N,\ \mu^2(a)=1\\\Omega(a)=m-1}}
+       \frac{G(a)}a .
+\end{equation}
+Indeed, \eqref{eq:majorant} on $r$ supplies the product of
+weights in \eqref{eq:uniform-one}. We may restrict the sum in
+\eqref{eq:uniform-reduce} to any collection of $a$ containing
+all those that occur in the contribution under consideration.
+For $H>0$ we may insert the factor $e^H a^{-H/L}\ge1$ in this
+sum. After taking $e^H$ outside the sum, we obtain the damping
+factor $e^{-H x_q}$ at each prime $q\mid a$.
+
+\subsection{A bound for an individual level}
+
+\begin{proposition}\label{prop:uniform-coarse}
+Fix $C_0>0$. For every sufficiently large $m$ and every $B$
+satisfying \eqref{eq:envelope} and \eqref{eq:uniform-range},
+we have
+\begin{equation}\label{eq:coarse}
+ U_m^g(N)\le
+ \frac{\bigl(C(1+\log(2B/m))\bigr)^m}{m!}
+ \qquad(g=f,e,\ N\ge12\ \text{even}).
+\end{equation}
+The constant $C$ and the threshold for $m$ depend only on $C_0$.
+\end{proposition}
+
+\begin{proof}
+In \eqref{eq:uniform-reduce} take $J=H=m$ and use
+$G(a)=C2^m\prod_{q\mid a}v_q$, which is valid by
+\eqref{eq:majorant}. Put
+\[
+ W=\sum_q\frac{e^{-m x_q}v_q}{q},
+\]
+where the sum extends over all primes. Since
+$\min(1,y)\le(1-e^{-y})/(1-e^{-1})$ for $y\ge0$, adding the
+nonnegative contributions of higher prime powers gives
+\begin{align*}
+ (1-e^{-1})W
+ &\le \log\zeta(1+m/L)-\log\zeta(1+(m+2B)/L)\\
+ &\le \log\big((1+m/L)(1+2B/m)\big).
+\end{align*}
+For the second inequality we used
+$1/u\le\zeta(1+u)\le1+1/u$ for $u>0$.
+Hence $W\ll1+\log(2B/m)$ on every nonempty level.
+Each squarefree $a$ has $(m-1)!$ orderings of its prime factors.
+Allowing all ordered tuples of primes, including repetitions,
+we get
+\begin{equation}\label{eq:uniform-ordered}
+ U_m^g(N)\ll m^C(4e)^m\frac{W^{m-1}}{(m-1)!}.
+\end{equation}
+Absorbing the polynomial factors into the base of the $m$th
+power proves \eqref{eq:coarse}.
+\end{proof}
+
+\subsection{Pairs with many prime factors on both sides}
+
+Fix $0<\varepsilon<1$. Denote by $R_m^g(N)$ the part of
+$U_m^g(N)$ with $\min(\Omega(n),\Omega(r))\ge\varepsilon m$.
+We claim that under \eqref{eq:envelope} and
+\eqref{eq:uniform-range},
+\begin{equation}\label{eq:uniform-double}
+ \sup_N\frac{(m! R_m^g(N))^{1/m}}{\ell_m}=o(1)
+\end{equation}
+as $m\to\infty$, uniformly in the allowed choices of $B$.
+As before, take $\Omega(n)=m$ and $\Omega(r)=j\ge\varepsilon m$.
+
+Call a prime $q$ large if $x_q>1/(10m)$. First suppose either
+that $n$ has at least $\varepsilon m/4$ large prime factors or
+that it has at least $\varepsilon m/8$ prime factors dividing
+$N$. In $n=ap$ the integer $a$ then has at least
+$h=\lceil\varepsilon m/16\rceil$ prime factors in
+\[
+ \mathcal X=\{q\in\mathbb P\mid q>\sqrt m,\
+                  (x_q>1/(10m)\ \text{or}\ q\mid N)\},
+\]
+since removing $p$ and all prime factors up to $\sqrt m$
+costs at most $1+\sqrt m$ factors.
+
+The part $W_{\mathcal X}$ of $W$ from $\mathcal X$ is $O(1)$.
+For the large primes this follows from \eqref{eq:uniform-logder},
+since their contribution is at most
+\[
+ 10\frac{m}{L}\sum_q\frac{\log q}{q^{1+m/L}}\ll1.
+\]
+For the primes dividing $N$ in $(\sqrt m,m^2]$ use
+\eqref{eq:uniform-elementary}. For the rest,
+\[
+ \sum_{\substack{q\mid N\\q>m^2}}\frac{v_q}{q}
+ \le\frac{2B}{m^2}\sum_{q\mid N}x_q
+ \le\frac{2B}{m^2}=o(1).
+\]
+In the ordered tuples used for \eqref{eq:uniform-ordered},
+choose $h$ positions occupied by primes of $\mathcal X$.
+For the present contribution this replaces $W^{m-1}$ by at most
+\[
+ \binom{m-1}{h}W_{\mathcal X}^h W^{m-1-h}
+ \le C^m(1+\ell_m)^{m-1-h},
+\]
+using \eqref{eq:uniform-range}. After multiplication by $m!$,
+taking the $m$th root and dividing by $\ell_m$, we get
+$O_\varepsilon(\ell_m^{-\varepsilon/16})$.
+
+It remains to consider $n$ with fewer than $\varepsilon m/4$
+large prime factors and fewer than $\varepsilon m/8$ prime
+factors dividing $N$. We now choose divisors $a,b$ of $n,r$ for
+Lemma~\ref{lem:uniform-two}, redefining $a$ for this case. Take $a$ to be the product of
+all prime factors of $n$ with $x_q\le1/(10m)$. For $r$ start
+with all prime factors satisfying the same bound. If there are
+fewer than $\lfloor j/2\rfloor$, extend the selection to the
+$\lfloor j/2\rfloor$ smallest prime factors of $r$. Delete from
+the selection every prime dividing $a$ and let $b$ be the product
+of the remaining primes.
+
+We have $a\le N^{1/10}$ and $b\le N^{1/2}$. In fact the initial
+selection on $r$ has product at most $N^{1/10}$, and when it is
+extended the product is at most $\sqrt r$, by ordering the
+logarithms of the prime factors. Thus $ab\le N^{3/5}$ and
+$(a,b)=1$. Every deleted prime divides both $n$ and $r$, hence
+also $N$, and remains in $a$. In particular every prime
+$q\le N^{1/(1000m)}$ dividing $nr$ is still represented in
+$ab$. This verifies \eqref{eq:uniform-small} even for shared
+prime factors. At most $\varepsilon m/8$ primes were deleted, so
+$s=\Omega(a)$ and $t=\Omega(b)$ satisfy
+\[
+ s+t\ge(1-\varepsilon/4)m+\lfloor j/2\rfloor-\varepsilon m/8
+      \ge (1+\varepsilon/8)m-1.
+\]
+
+Since $v_q\le1$, \eqref{eq:majorant} gives
+$|g(n)g(r)|\ll 4^m\prod_{q\mid ab}v_q$.
+This keeps just one copy of the weight of each selected prime.
+For fixed $s,t$, apply Lemma~\ref{lem:uniform-two} to each
+possible pair of divisors, then enlarge the sum over the
+divisors. By \eqref{eq:uniform-vsum} the normalized contribution
+is at most
+\[
+ C m^C 4^m
+ \frac{\bigl(\sum_{q\le N}v_q/q\bigr)^{s+t}}{s!\,t!}
+ \le C m^C 4^m\frac{(C\log m)^{s+t}}{s!\,t!}.
+\]
+For large $m$ we have
+\[
+ \frac{m!}{s!\,t!}\le 2^{s+t}\frac{m!}{(s+t)!}
+ \le 4^m m^{1-\varepsilon m/8}.
+\]
+Multiplying by $m!$ and taking the $m$th root gives $O_\varepsilon((\log m)^2m^{-\varepsilon/8+1/m})$.
+There are at most $(m+1)^2$ choices of $s,t$. Summing over
+them proves \eqref{eq:uniform-double}.
+
+\subsection{The sharp bound and summation over levels}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:arithmetic}]
+Assume $a_\nu<\infty$. Fix $d>a_\nu$ and choose
+$B=m(\log m)^d$, so that \eqref{eq:envelope} holds for all large
+$m$ and we may take $C_0=d$. By \eqref{eq:uniform-double} it
+remains to bound the contribution with $\Omega(n)=m$ and
+$\Omega(r)<\varepsilon m$, together with its image under
+interchange of the two integers.
+
+In \eqref{eq:uniform-common} for $n=ap$ bound the single factor
+$\chi(zx_p)$ by $2$. This gives a majorant $G(a)$ independent
+of the admissible prime $p$. Put
+\[
+ H=\frac{m}{\ell_m},\qquad k=m-1.
+\]
+Insert $e^H a^{-H/L}$ in \eqref{eq:uniform-reduce}.
+After exchanging the nonnegative sum and integral and allowing
+all ordered $k$-tuples of primes we get
+\begin{equation}\label{eq:uniform-integral}
+ U_m^g(N)-R_m^g(N)
+ \ll \frac{m^C 2^{\varepsilon m}e^H}{k!}
+ \int_0^\infty V_m(z)
+       D\left(\frac{H}{L},\frac{z}{L}\right)^k\frac{dz}{z^2}.
+\end{equation}
+Here the factor $1/k!$ comes from ordering the distinct prime
+factors of $a$ before extending the sum. In
+\eqref{eq:uniform-primes} the ratio of the two parameters is
+now $z/H$, independent of $N$.
+
+For $0<z\le H$ the first bound in \eqref{eq:uniform-primes}
+gives an integral at most $C^k/(H(k-1))$. Put
+\[
+ A=\kappa\log(1+2B/H)+C,
+\]
+with $C$ as in Lemma~\ref{lem:uniform-primes}. The integral
+over $H<z\le2B$ is at most $A^k/H$. For $z>2B$ we use
+$1+z/H\le(z/(2B))(1+2B/H)$ to obtain
+\[
+ D\left(\frac{H}{L},\frac{z}{L}\right)^k
+ \le \bigl(A+\kappa\log(z/(2B))\bigr)^k
+ \le A^k\left(\frac{z}{2B}\right)^{\kappa k/A}.
+\]
+Since $A\to\infty$, the exponent is at most $m$ for large $m$.
+The factor $V_m(z)$ therefore bounds the last integral by
+$A^k/(2B)$ after the power of $z/(2B)$ is cancelled.
+
+We have $A=\kappa d\ell_m+O(\log\ell_m)$ and $H=o(m)$.
+Since $m!/k!=m$, the polynomial factors in
+\eqref{eq:uniform-integral} contribute $1+o(1)$ after taking
+$m$th roots. Combining the three ranges with
+\eqref{eq:uniform-double}, we conclude that
+\[
+ \limsup_{m\to\infty}\sup_N
+ \frac{(m! U_m^g(N))^{1/m}}{\ell_m}
+ \le 2^\varepsilon\kappa d.
+\]
+Let $\varepsilon\downarrow0$ and then $d\downarrow a_\nu$.
+For every $c>\kappa a_\nu$ and all sufficiently large $m$,
+uniformly for even $N\ge12$, we have
+$U_m^g(N)\le (c\ell_m)^m/m!$. The ratio of consecutive bounds is
+\[
+ \frac{c\ell_{m+1}}{m+1}
+ \left(\frac{\ell_{m+1}}{\ell_m}\right)^m
+ =O_c(\ell_m/m),
+\]
+since $\ell_{m+1}-\ell_m\ll1/(m\log m)$. Consequently
+\[
+ M_K^g\le\sum_{m\ge K}\sup_N U_m^g(N)
+ \le (1+o(1))\frac{(c\ell_K)^K}{K!}.
+\]
+Taking $K$th roots after multiplication by $K!$ and letting
+$c\downarrow\kappa a_\nu$ proves
+$\mathcal L(M^g)\le\kappa a_\nu$ for both $g=f$ and $g=e$.
+\end{proof}

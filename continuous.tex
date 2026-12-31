@@ -1,0 +1,236 @@
+\section{Absolute differences on the simplex}\label{sec:continuous}
+
+Fixing all but two coordinates of the simplex leaves an interval.
+When the fixed coordinates have small total mass, this interval contains
+the full support of a finite difference of $w$. We can therefore
+test that difference at a single frequency, even if $|\phi|$ falls
+rapidly on either side of the chosen point.
+
+Let $\rho$ be the law of $1/2+s$ for $s$ distributed according to $\nu$.
+Then $w(v)=2\int(q-v)_+\,d\rho(q)$ equals $1-2v$ for $v\le\alpha$
+and vanishes for $v\ge1-\alpha$. For $r\ge2$, $z\in(0,\infty)^r$
+and $y=\sum_i z_i$, put
+\[
+ (\tau_h w)(v)=w(v+h),\qquad
+ H_z(v)=\left(\prod_{i=1}^r(1-\tau_{z_i})w\right)(v).
+\]
+Since second differences annihilate affine functions, $H_z$ is
+continuous and supported in $[\alpha-y,1-\alpha]$. The distributional
+identity $w''=2\rho$ gives
+\begin{equation}\label{eq:fourierH}
+ -t^2\widehat H_z(t)
+ =2e^{it/2}\phi(t)\prod_{i=1}^r(1-e^{-itz_i}).
+\end{equation}
+In particular, $\widehat H_z$ is integrable, being
+$O_z(|t|^{r-2})$ at zero and $O_r(|t|^{-2})$ at infinity.
+
+For $x\in\Delta_m$ and $m\ge2$ we have $F_m(x)=H_x(0)$.
+Symmetry gives $w(1-v)=w(v)-(1-2v)$. Pairing each subset of
+$\{1,\ldots,m-1\}$ with its complement in $\{1,\ldots,m\}$ eliminates
+the last coordinate and gives
+\begin{equation}\label{eq:complement}
+ F_m(x)=(1+(-1)^m)H_{(x_1,\ldots,x_{m-1})}(0)
+ \qquad(m\ge3).
+\end{equation}
+Here $m-1\ge2$ ensures that the affine correction vanishes.
+Thus $J_m=0$ for odd $m\ge3$. Also $J_1=1$, and every $J_m$ is finite.
+Indeed, the Lipschitz bound for $w$ gives
+$|F_m(x)|\le 2^m\min_i x_i$. Eliminate a largest coordinate, say
+$x_m\ge1/m$, and use $\min_i x_i\le(\prod_{i<m}x_i)^{1/(m-1)}$.
+The resulting bound is integrable on the unit cube. Each choice of
+the eliminated coordinate gives the same measure $dx$.
+
+\begin{lemma}\label{lem:single-frequency}
+For even $m\ge4$, $r=m-2$, $0<\delta<\alpha$ and $t>0$, we have
+\begin{equation}\label{eq:single-frequency}
+ m!J_m\ge \frac{4|\phi(t)|}{t^2}
+       U\left(\frac{\delta t}{r}\right)^r,\qquad
+ U(R)=\int_0^R\chi(v)\,\frac{dv}{v}.
+\end{equation}
+Moreover, $U(R)=\kappa\log R+O(1)$ for $R\ge1$.
+\end{lemma}
+
+\begin{proof}
+Take $0<z_i<\delta/r$ for $1\le i\le r$, put $y=\sum_i z_i$ and
+write $x=(z,u,1-y-u)$. Since $y<\alpha$, the support of $H_z$ lies
+in $(0,1-y)$. In particular $H_z(0)=0$, so \eqref{eq:complement}
+gives $F_m(x)=-2H_z(u)$. It follows from \eqref{eq:fourierH} that
+\[
+ \int_0^{1-y}\frac{|F_m(x)|}{u(1-y-u)}\,du
+ \ge 2\|H_z\|_1
+ \ge 2|\widehat H_z(t)|
+ =\frac{4|\phi(t)|}{t^2}\prod_{i=1}^r\chi(tz_i).
+\]
+Integrating on the indicated cube against $\prod_i dz_i/z_i$
+proves \eqref{eq:single-frequency}. The mean of $\chi$ over a period
+is $\kappa$. Integration by parts on $[1,R]$ with a bounded primitive
+of $\chi-\kappa$ gives the estimate for $U$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:continuous}]
+We first record the logarithmic integral bound
+\begin{equation}\label{eq:log-integral}
+ \int_0^\infty\lambda(t)\,\frac{dt}{t^2}\le\frac{\pi\sigma}{2}.
+\end{equation}
+The function $B(z)=e^{i\sigma z}\phi(z)$ has modulus at most one in
+the upper half-plane. For $b>0$, symmetry gives
+$B(ib)=e^{-b\sigma}\int\cosh(bs)\,d\nu(s)\ge e^{-b\sigma}$.
+By Jensen's formula, the mean of
+$-\log|B(ib(1+\zeta)/(1-\zeta))|$ on each circle about zero in
+the unit disc is at most $-\log B(ib)$. Let the radius tend to one.
+By Fatou's lemma and the boundary substitution
+$t=-b\cot(\theta/2)$,
+\[
+ \frac{b}{\pi}\int_{\mathbb R}\frac{\lambda(t)}{b^2+t^2}\,dt
+ \le -\log B(ib)\le b\sigma.
+\]
+Divide by $b$ and let $b\downarrow0$. Monotone convergence and
+evenness give \eqref{eq:log-integral}. If $a_\nu<1$, any
+$a_\nu<d<1$ would give $\lambda(t)\ge t/(\log t)^d-1$ for all large
+$t$, contradicting \eqref{eq:log-integral}. Hence $a_\nu\ge1$.
+
+Fix $0<\delta<\alpha$. For each fixed $R>0$ the mean of $\lambda$
+on $[Rm,2Rm]$ is at most
+\[
+ 4Rm\int_{Rm}^{2Rm}\lambda(t)\,\frac{dt}{t^2}=o_R(m).
+\]
+Choose $t_m$ in that interval with $\lambda(t_m)=o_R(m)$.
+For even $m$, use \eqref{eq:single-frequency} and the monotonicity of $U$ to get
+\[
+ \liminf_{\substack{m\to\infty\\2\mid m}}T_m(J)\ge U(\delta R).
+\]
+Letting $R\to\infty$ proves divergence along all even orders.
+For any $K$, let $m$ be the least even integer at least $K$. Then
+\[
+ T_K(I)\ge (K!/m!)^{1/K} T_m(J)^{m/K}\longrightarrow\infty .
+\]
+Proposition~\ref{prop:geometric} ensures that all these tails are finite.
+
+For the normalized lower bound, fix finite $0<d<d'<a_\nu$.
+There are arbitrarily large $t$ with
+$1+\lambda(t)\le t/(\log t)^{d'}$. Along such a sequence let $m$
+be the largest even integer at most $t/(\log t)^d$. Then
+\[
+ \lambda(t)+\log t=o(m),\qquad
+ \log\frac{t}{m-2}=d\log\log t+o(1),\qquad
+ \ell_m\sim\log\log t.
+\]
+Taking $m$th roots in \eqref{eq:single-frequency} gives
+$\mathcal L(J)\ge\kappa d$. The exponent $(m-2)/m$ on $U$ contributes
+a factor $U(\delta t/(m-2))^{-2/m}=1+o(1)$ relative to $U$ itself.
+Since $I_K\ge J_K$, we obtain $\mathcal L(I)\ge\mathcal L(J)\ge\kappa a_\nu$,
+including the case $a_\nu=\infty$.
+
+Suppose now that $a_\nu<\infty$. Fix $q>a_\nu$ and put
+$p=(q+a_\nu)/2$. For all sufficiently large $t$,
+\[
+ |\phi(t)|\le \exp\{1-t/(\log t)^p\}.
+\]
+For $m\ge2$, Fourier inversion of $H_x$ at zero, followed by
+\eqref{eq:fourierH} and Tonelli's theorem, gives
+\begin{equation}\label{eq:simplex-fourier}
+ m!J_m\le\frac2\pi\int_0^\infty\frac{|\phi(t)|}{t^2}
+       \int_{\Delta_m}\prod_{i=1}^m\frac{\chi(tx_i)}{x_i}\,dx\,dt .
+\end{equation}
+For $0<t\le1$ the inner integral is at most $t^m/(m-1)!$.
+For $t\ge1$ eliminate a largest coordinate, whose factor is at most
+$2m$. For each of the $m$ choices, multiply the remaining integrand
+by $\exp(h(1-\sum_{i<m}x_i))\ge1$ after relabelling, with $h>0$,
+and extend the domain to the positive orthant. This bounds the inner
+integral by $2m^2e^h V(t/h)^{m-1}$, where
+\[
+ V(R)=\int_0^\infty e^{-v/R}\chi(v)\,\frac{dv}{v}
+ \le \kappa\max(0,\log R)+C .
+\]
+For $R\ge1$ this follows by using $U(R)$ up to $R$ and $\chi\le2$
+beyond $R$. For $R<1$ use $\chi(v)\le v$.
+
+Take $h=m/\ell_m$ and $T=m(\log m)^q$. On $1\le t\le T$ we have
+\[
+ V(t/h)\le\kappa q\ell_m+\kappa\log\ell_m+C .
+\]
+For $t\ge T$ we use $V(t/h)\le C_1\log(et)$ with $C_1\ge2$. Uniformly
+on this range, for all large $m$,
+\[
+ m\log(C_1\log(et))\le\frac{t}{2(\log t)^p}.
+\]
+Indeed, $t/((\log t)^p\log(C_1\log(et)))$ is eventually increasing
+and its value at $T$ divided by $m$ tends to infinity. Thus
+$|\phi(t)|V(t/h)^{m-1}\le e$ throughout the last range.
+Since $e^h=e^{o(m)}$ and $\int_1^\infty dt/t^2=1$,
+\eqref{eq:simplex-fourier} yields
+\[
+ \limsup_{m\to\infty}\frac{(m!J_m)^{1/m}}{\ell_m}\le\kappa q.
+\]
+Let $q\downarrow a_\nu$. For each $D>\kappa a_\nu$ we now have
+$J_m\le B_m=(D\ell_m)^m/m!$ for all sufficiently large $m$. As
+\[
+ \frac{B_{m+1}}{B_m}
+ =\frac{D\ell_{m+1}}{m+1}
+       \left(\frac{\ell_{m+1}}{\ell_m}\right)^m
+ =O_D(\ell_m/m),
+\]
+we obtain $I_K\le(1+o(1))B_K$. Letting $D\downarrow\kappa a_\nu$
+completes the proof.
+\end{proof}
+
+\section{The logarithmic regularity threshold}\label{sec:regularity}
+
+\begin{proof}[Proof of Proposition~\ref{prop:regularity}]
+For each fixed $p\ge1$, membership in $\mathcal D_p$ is equivalent
+to the existence of $c,C>0$ such that
+\begin{equation}\label{eq:regularity-decay}
+ |\phi(t)|\le C\exp\left(-\frac{c|t|}{[\log(e+|t|)]^p}\right)
+ \qquad(t\in\mathbb R).
+\end{equation}
+Indeed, let $u$ be the density in the definition of $\mathcal D_p$,
+with constants $A,B$. It is supported in $[-\sigma,\sigma]$.
+Integrating by parts $j\ge1$ times and using $j!\le j^j$ gives
+\[
+ |\phi(t)|\le 2\sigma A
+ \left(\frac{Bj[\log(e+j)]^p}{|t|}\right)^j
+ \qquad(t\ne0).
+\]
+Take $j=\lfloor\varepsilon |t|/[\log(e+|t|)]^p\rfloor$ with
+$0<\varepsilon<\min(1,1/(2B))$. For large $|t|$ the expression
+in parentheses is at most $1/2$, proving \eqref{eq:regularity-decay}
+after adjustment of $C$ on a bounded interval.
+
+Conversely, under \eqref{eq:regularity-decay} every polynomial
+multiple of $\phi$ is integrable. Fourier inversion for finite measures
+gives a smooth density $u$ supported in $[-\sigma,\sigma]$ with
+\[
+ \|u^{(j)}\|_\infty\le\frac C\pi
+ \int_0^\infty t^j\exp\left(-\frac{ct}{[\log(e+t)]^p}\right)\,dt .
+\]
+Write $L_j=\log(e+j)$ and $R=(j+1)L_j^p$. The integral up to $R$
+is at most $R^{j+1}$. For $v\ge1$,
+$\log(e+Rv)\le C_pL_j(1+\log v)$, so
+\[
+ \frac{cRv}{[\log(e+Rv)]^p}\ge c'(j+1)\sqrt v ,
+\]
+since $\sqrt v/(1+\log v)^p$ has a positive infimum on $[1,\infty)$.
+With $t=Rv$ the remaining integral is at most
+\[
+ R^{j+1}\int_1^\infty (v e^{-c'\sqrt v})^j e^{-c'\sqrt v}\,dv
+ \le C' D^j R^{j+1}
+\]
+for $D=\sup_{v\ge1}v e^{-c'\sqrt v}<\infty$. For $j\ge1$,
+\[
+ \frac{R^{j+1}}{j!L_j^{pj}}
+ =(j+1)L_j^p\frac{(j+1)^j}{j!}
+ \le (j+1)L_j^p e^{j+1}\le C_p B_p^j.
+\]
+Including $j=0$ by increasing the constant gives the required
+derivative bounds at the same $p$.
+
+Condition \eqref{eq:regularity-decay} is equivalent to
+$\liminf_{t\to\infty}\lambda(t)[\log(e+t)]^p/t>0$.
+It implies $a_\nu\le p$, and $a_\nu<p$ implies
+\eqref{eq:regularity-decay} by the definition of the limsup.
+The case $p=1$ is excluded by \eqref{eq:log-integral}. Hence
+\[
+ a_\nu=\inf\{p>1\mid \nu\in\mathcal D_p\},
+\]
+with the infimum of the empty set equal to $+\infty$.
+\end{proof}

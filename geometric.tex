@@ -1,0 +1,106 @@
+\section{A geometric bound without a decay assumption}\label{sec:geometric}
+
+Finite $a_\nu$ gives a summable majorant in the proof of
+Theorem~\ref{thm:continuous}. Here we prove summability for every
+admissible measure, using only $|\phi|\le1$. The rate agrees with
+the one in Myers's geometric upper bound for $\delta_0$
+\cite[Theorem~1.4]{Myers2026a}.
+
+\begin{proposition}\label{prop:geometric}
+For each $0<\sigma<1/2$ we have
+\[
+ \limsup_{m\to\infty}
+ \left(\sup_{\nu\in\mathcal P_\sigma}J_m(\nu)\right)^{1/m}
+ \le\beta,\qquad \beta=\frac{2\sqrt2}{3}<1.
+\]
+For the point mass at zero,
+\[
+ \liminf_{\substack{m\to\infty\\2\mid m}}
+              J_m(\delta_0)^{1/m}\ge\frac{2}{\pi}.
+\]
+\end{proposition}
+
+\begin{proof}
+For the lower bound, set $t=\exp(m/2)$ in
+\eqref{eq:single-frequency} and use $|\phi(t)|=1$.
+Then $U(\delta t/(m-2))=\kappa m/2+O_\delta(\log m)$.
+Stirling's formula gives the lower bound $\kappa/2$.
+
+We prove the upper bound in two steps. With $H_z$ as in
+Section~\ref{sec:continuous}, we claim that, for $s\ge2$,
+\begin{equation}\label{eq:L2}
+ D_s^*=\int_{(0,1)^s}\|H_z\|_2\prod_{i=1}^s\frac{dz_i}{z_i}
+       \ll\beta^s s!
+\end{equation}
+with an absolute implied constant. By Plancherel and
+\eqref{eq:fourierH}, the contribution from $|t|\le1$ to the norm
+is at most $C\prod_i z_i$ since $\int_0^1 t^{2s-4}\,dt\le1$.
+Bound the remaining norm by the sum of the norms on the bands
+$T\le |t|\le2T$ for $T=2^j$, $j\ge0$. Each band contributes to
+$D_s^*$ at most
+\[
+ C T^{-2}
+ \int_{(0,1)^s}
+ \left(\int_T^{2T}\prod_{i=1}^s \chi(tz_i)^2\,dt\right)^{1/2}
+ \prod_{i=1}^s\frac{dz_i}{z_i}.
+\]
+Take $h_T(v)=\min(1,Tv)$. We have
+\[
+ \int_0^1 h_T(v)\frac{dv}{v}=1+\log T,\qquad
+ \sup_{T\le t\le 2T}
+ \int_0^1\frac{\chi(tv)^2}{h_T(v)}\frac{dv}{v}\le 2\log T+C_1 .
+\]
+Indeed, below $1/T$ use $\chi(tv)\le2Tv$. Above $1/T$ use
+$\chi(tv)^2=2-2\cos(tv)$ and the uniform boundedness of
+$\int_a^b(\cos u)\,du/u$ for $b\ge a\ge1$.
+Apply Cauchy--Schwarz in $z$ with weight $\prod_i h_T(z_i)$
+and interchange the remaining nonnegative integrals. The bound for
+the band becomes
+\[
+ C T^{-3/2}\big((1+\log T)(2\log T+C_1)\big)^{s/2}
+ \le C T^{-3/2}\big(\sqrt2(\log T+C_3)\big)^s .
+\]
+For $h=\log2$ compare the $j$th term to the integral over
+$[jh,(j+1)h]$, using the increasing polynomial and the decreasing
+exponential. The comparison costs at most $e^{3h/2}/h$, independent
+of $s$. Consequently
+\[
+ D_s^*\ll 1+(\sqrt2)^s\int_0^\infty
+       e^{-3v/2}(v+C_3)^s\,dv
+ \ll \beta^s s!,
+\]
+as claimed, by translating the variable in the gamma integral.
+
+Now let $m\ge4$ be even. Eliminate a largest coordinate,
+accounting for its reciprocal and the choice of coordinate by
+a factor at most $m^2$. Among the other $n=m-1$ coordinates,
+call those below $\delta/m$ small, for fixed $0<\delta<\alpha$.
+Write $z$ for the $s$ small coordinates and $v$ for the remaining
+$k=n-s$ coordinates. If $s\ge2$, then $H_z(0)=0$ as
+$\sum z_i<\alpha$. Expanding \eqref{eq:complement} only in the
+$v$ variables gives
+\[
+       |F_m(x)|\le
+       2\sum_{\varnothing\ne B\subseteq[k]}
+       \left|H_z\left(\sum_{i\in B}v_i\right)\right|.
+\]
+For each term choose $i\in B$ and fix the other variables.
+The integral with respect to $dv_i/v_i$ is bounded by
+$(m/\delta)^{1/2}\|H_z\|_2$ by Cauchy--Schwarz.
+Each other large coordinate contributes at most
+$L_m=\log(m/\delta)$. We can extend the integrals over the small
+coordinates to the unit cube in \eqref{eq:L2}. Summing over choices
+of the small coordinates gives, for the part of $J_m$ with $s\ge2$,
+the bound
+\[
+ \frac{C_\delta m^{5/2}}{m!}
+ \sum_{\substack{s+k=n\\s\ge2}}\binom ns(2L_m)^k\beta^s s!
+ \le C_\delta m^{3/2}\beta^n\exp(2L_m/\beta).
+\]
+For $s=0,1$, use $|F_m|\le2^m\min_i x_i$, cancelling the denominator
+of the small coordinate if there is one. The resulting contribution
+is $O(m^3 2^m L_m^n/m!)$. Its $m$th root tends to zero, whereas
+$\exp(2L_m/\beta)$ grows only polynomially. All bounds are uniform
+in $\nu$. The odd layers vanish for $m\ge3$.
+\end{proof}
+

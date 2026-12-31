@@ -1,0 +1,23 @@
+{
+  "title": "Absolute tails of smoothed Möbius divisor sums and logarithmic regularity",
+  "version": "0.1",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Zhang, Yutian",
+      "affiliation": "Linearism Ltd"
+    }
+  ],
+  "description": "<p>How small can the absolute tail of a Möbius divisor sum be when the cutoff is smoothed once for all truncation levels? For a fixed symmetric smoothing measure, this research draft relates the growth of the factorial roots of the tail to the logarithmic regularity of the smoothing density. The sharp minimum for the normalized upper limit over even truncation levels is 4/π. The same constant occurs for normalized absolute correlations on n + r = N when a supremum or upper limit over even N is taken at each truncation level. The argument gives no positive lower bound for a prescribed even N.</p><p>Under the author's direction, OpenAI's ChatGPT developed the mathematical arguments, searched the literature and drafted the full manuscript. AI checks included separate derivations and searches for counterexamples. This draft makes no claim of independent human verification of the proofs. It has not been peer reviewed.</p>",
+  "keywords": [
+    "Möbius divisor sums",
+    "Fourier decay",
+    "finite differences",
+    "sieve methods",
+    "analytic number theory"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "cc-by-nc-nd-4.0"
+}
