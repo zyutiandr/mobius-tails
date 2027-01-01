@@ -1,9 +1,9 @@
 # Absolute tails of smoothed Möbius divisor sums and logarithmic regularity
 
 **Yutian Zhang** · Linearism Ltd  
-Research draft v0.1 · 31 December 2026 · 24 pages
+Revised preprint v0.2 · 1 January 2027 · 26 pages
 
-[Read the paper (PDF)](Zhang-Mobius-Tails-v0.1.pdf) · [LaTeX source](main.tex) · [Citation](CITATION.cff)
+[Read the paper (PDF)](Zhang-Mobius-Tails-v0.2.pdf) · [LaTeX source](main.tex) · [Citation](CITATION.cff)
 
 ## How much can a fixed smoothing reduce the tail?
 
@@ -20,9 +20,21 @@ The index $a_\nu$ measures Fourier decay. Proposition 1.2 characterizes it by th
 
 Theorem 1.3 gives the same constant for normalized absolute correlations on $n+r=N$ after taking a supremum or an upper limit over even $N$ at each fixed $K$. The argument gives no positive lower bound for a prescribed even $N$ and leaves cancellation in the signed sum open.
 
+## What changes in v0.2?
+
+The sharp constant gives a uniform truncation criterion. For either absolute correlation in Theorem 1.3, the bound
+
+$$
+Q_K^g(N) \le \frac{(D\log\log K)^K}{K!}
+$$
+
+holds for every sufficiently large even $K$ and all even $N\ge 12$ if $D>4a_\nu/\pi$. If $D<4a_\nu/\pi$, the bound fails for arbitrarily large even $N$ at infinitely many even orders $K$. The theorem leaves the equality case open.
+
+Two examples distinguish convergence from oscillation at the minimum. Both measures have positive, strictly decreasing Fourier transforms on the positive half-line. Along even orders, all six normalized quantities converge to $4/\pi$ for one measure and have lower limit zero for the other.
+
 ## Status and use of AI
 
-This research draft has not been peer reviewed. Under the author's direction, OpenAI's ChatGPT developed the mathematical arguments, searched the literature and drafted the full manuscript. AI checks included separate derivations and searches for counterexamples. This draft makes no claim of independent human verification of the proofs.
+This preprint has not been peer reviewed. Under the author's direction, OpenAI's ChatGPT developed the mathematical arguments, searched the literature, and wrote and revised the manuscript. AI-assisted checks included separate derivations and attempts to find counterexamples. The proofs have not been formally verified, and no independent human review is claimed.
 
 ## Build the paper
 
@@ -36,7 +48,9 @@ The result is `main.pdf`. The bibliography is included in [references.tex](refer
 
 ## Citation and feedback
 
-Zhang, Yutian. *Absolute tails of smoothed Möbius divisor sums and logarithmic regularity*. Research draft v0.1, 31 December 2026.
+Zhang, Yutian. *Absolute tails of smoothed Möbius divisor sums and logarithmic regularity*. Revised preprint v0.2, 1 January 2027.
+
+[Paper page and BibTeX](https://zyutiandr.github.io/mobius-tails.html) · [Earlier version, v0.1 (Zenodo)](https://doi.org/10.5281/zenodo.25824426)
 
 For corrections, please identify the version and the relevant theorem or equation. Contact [Yutian Zhang](mailto:yutianzhang@linearism.co.uk).
 

@@ -1,8 +1,10 @@
 cff-version: 1.2.0
 license: CC-BY-NC-ND-4.0
-message: "Please cite the research draft using the preferred citation below."
+message: "Please cite the revised preprint using the preferred citation below."
 title: "Absolute tails of smoothed Möbius divisor sums and logarithmic regularity"
-version: "0.1"
+version: "0.2"
+date-released: "2027-01-01"
+url: "https://zyutiandr.github.io/mobius-tails.html"
 authors:
   - family-names: Zhang
     given-names: Yutian
@@ -19,6 +21,6 @@ preferred-citation:
     - family-names: Zhang
       given-names: Yutian
       affiliation: Linearism Ltd
-  year: 2026
-  version: "0.1"
-  notes: "Research draft v0.1, 31 December 2026, 24 pages."
+  year: 2027
+  version: "0.2"
+  notes: "Revised preprint v0.2, 1 January 2027, 26 pages."

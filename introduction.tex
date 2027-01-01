@@ -12,14 +12,14 @@ three. For each even count of at least six, both signs occur
 number of prime factors without relying on cancellation, one needs to control the sum
 of the absolute values in the discarded layers.
 
-We ask how much the tail can be reduced by smoothing the cutoff
-exponent once and for all. There are two settings. In the first we
-average over integers with a prescribed factor count and then sum over
-counts. In the second we constrain two integers to add to the same even
-number and allow this number to vary with the truncation. The two
-problems have the same optimal constant. More precisely, for each
-fixed smoothing measure the two constants agree, and we can read their
-common value from the decay of its Fourier transform.
+How much can we gain by smoothing the cutoff exponent once and for
+all? We compare the limiting mass of individual layers with the worst
+normalized absolute tail on $n+r=N$, where $N$ may vary with the
+truncation. For every fixed smoothing measure its logarithmic regularity
+determines the same sharp constant in both problems. A single Fourier
+coefficient gives the lower bound on a layer. The main arithmetic
+difficulty is to preserve the constant in a sieve bound uniform in $N$,
+even when $n$ and $r$ share prime factors.
 
 \subsection{The smoothing measure and the simplex}
 Fix $0<\sigma<1/2$, put $\alpha=1/2-\sigma$ and let $\mathcal P_\sigma$
@@ -47,8 +47,12 @@ Here $dx=dx_1\cdots dx_{m-1}$ and integration over $\Delta_1$
 means evaluation at $1$. If $n=p_1\cdots p_m$ with distinct prime
 factors, then $f(n)=F_m(x)$ at $x_i=\log p_i/\log n$.
 The factor $1/m!$ accounts for the orderings of the primes.
-Section~\ref{sec:average} gives the precise limiting interpretation
-of $J_m$.
+Writing $\Omega(n)$ for the number of prime factors counted with
+multiplicity, we have for each fixed $m\ge1$ by Lemma~\ref{lem:oneaverage}
+\[
+ J_m=\lim_{X\to\infty}\frac{\log X}{X}
+ \sum_{\substack{X/3\le n\le4X/3\\\Omega(n)=m}}|f(n)|.
+\]
 
 We use the Fourier convention $\widehat h(t)=\int e^{itv}h(v)\,dv$.
 Define
@@ -109,7 +113,6 @@ among measures with strictly positive Fourier transforms
 Write $\mathbb P$ for the primes and set $e(n)=f(n)-\mathbf{1}_{\mathbb P}(n)$.
 Since $f(p)=1$ for primes $p$, this removes precisely the prime layer.
 We take $g=f$ or $g=e$, using the same $\nu$ in both factors.
-Let $\Omega(n)$ count prime factors with multiplicity.
 For even $N\ge12$ define
 \[
  L=\log N,\qquad
@@ -148,7 +151,19 @@ A contributing integer with at least $K$ prime factors would have to be
 squarefree and hence at least $(K+1)!$, since the $i$th prime is at least
 $i+1$. Thus even a growing choice of $N$ need not realize the upper limit.
 
-\subsection{Optimality and oscillation}
+\paragraph{A sharp truncation criterion.}
+Fix $g\in\{f,e\}$ and $D>0$. Consider the bound
+\begin{equation}\label{eq:budget}
+             Q_K^g(N)\le\frac{(D\ell_K)^K}{K!}.
+\end{equation}
+If $D>\kappa a_\nu$, it holds for every sufficiently large even $K$
+and every even $N\ge12$. If $D<\kappa a_\nu$, then for infinitely many
+even $K$ there are arbitrarily large even $N$ for which it fails.
+Indeed, in the first case $\mathcal R_K(M^g)<D$ eventually, while in
+the second $\mathcal R_K(P^g)>D$ infinitely often.
+Theorem~\ref{thm:arithmetic} alone leaves $D=\kappa a_\nu$ open.
+
+\subsection{Optimality, convergence and oscillation}
 When necessary we write $Z(\nu)$ to show the dependence of a sequence
 on the smoothing measure. In the next two statements $Z$ ranges over
 \begin{equation}\label{eq:six}
@@ -180,8 +195,11 @@ $\phi(t)>0$ for $t\in\mathbb R$ and $\phi'(t)<0$ for $t>0$, and
 simultaneously for all six sequences in \eqref{eq:six}.
 \end{corollary}
 
-Thus the limsup cannot in general be replaced by a limit, even along
-even orders. The vanishing lower limit concerns the normalization by
+For comparison, Corollary~\ref{cor:convergent} gives an explicit
+minimizer with the same strict inequalities for $\phi$ and $\phi'$
+for which all six $\mathcal R_K(Z)$ converge to $4/\pi$ through even
+orders. Thus these inequalities do not determine whether a limit exists.
+The vanishing lower limit concerns the normalization by
 $\log\log K$. Before this division the factorial roots diverge along
 even orders for each fixed measure, by Theorem~\ref{thm:continuous}
 and the comparison in \eqref{eq:avlower}.

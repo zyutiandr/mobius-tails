@@ -1,10 +1,11 @@
 \subsection{Comparison with earlier work}
 
 \paragraph{Sieve weights and absolute differences.}
-Granville, Koukoulopoulos and Maynard \cite{GKM2021} study the effect
-of smoothing on moments of sieve weights. In our problem the order
-of a difference grows with the number of prime factors. Its absolute
-value is taken before averaging over the simplex. A useful way to see
+Granville, Koukoulopoulos and Maynard \cite{GKM2021} express sieve
+weights as finite differences and study their fixed even moments as
+the cutoff varies. Here the order of the difference grows with the
+number of prime factors. We average its absolute value over the simplex
+and seek the precise dependence on the order. A useful way to see
 the order of differentiation is to let $B_x$ denote the density of
 the sum of independent uniform variables on $[-x_i/2,x_i/2]$.
 The truncated-power formula for this density
@@ -23,7 +24,7 @@ and hence
 \]
 
 For the unsmoothed sum \eqref{eq:hard}, Myers
-\cite[Theorems~1.1 and~1.4, Lemma~5.2]{Myers2026a} gives a
+\cite[Theorems~1.1 and~1.4, Definition~5.1 and Lemmas~5.2 and~5.5]{Myers2026a} gives a
 box-spline formula and a geometric upper bound for absolute mass.
 His limiting mass $A_m$, obtained by sending a lower cutoff on the
 logarithmic prime factors to zero after the integer-scale limit,
@@ -54,9 +55,10 @@ Section~\ref{sec:examples} use summable convolution widths, as in
 product bounds of the type studied in
 \cite[Lemma~2.4 and Section~4]{JM}. Tlas \cite{Tlas} constructs
 compactly supported smooth functions with monotone Fourier transforms
-and two-sided stretched exponential bounds. Here a strictly decreasing
-transform is compatible with arbitrarily slow growth of factorial
-roots on a subsequence, while the limsup attains its minimum.
+and two-sided stretched exponential bounds. Such bounds with exponent
+in $(0,1)$ give $a_\nu=\infty$ by \eqref{eq:index}. At the opposite
+endpoint $a_\nu=1$, we obtain both convergence and oscillation
+with strictly decreasing transforms.
 
 \paragraph{Prime factors and correlations.}
 For a fixed number of prime factors, the passage from integer sums to
@@ -66,14 +68,27 @@ In Section~\ref{sec:average} we give a proof including the faces.
 For upper bounds uniform in the number of factors, Pollack
 \cite[Corollary~3]{Pollack} gives a factorial estimate for
 nonnegative multiplicative weights in one variable.
-Henriot's polynomial-value estimates, with the corrected local
-densities \cite{Henriot,HenriotErr}, address correlations with a
-varying discriminant. Their constants depend on the growth
-parameters of the majorant. The factorial scale here requires
-control as the layer increases.
+Fan \cite[Theorem~1.1]{Fan} treats sifted sets. For counts over all
+primes, his range is $k\le\beta\sum_{q\le x}h(q)/q$ for a multiplicative
+weight $h$ and a fixed admissible $\beta$. The distinction matters
+in \eqref{eq:uniform-integral}. There the weight at a prime $q$ is
+$q^{-H/L}\chi(z\log q/L)$ with $H=m/\ell_m$. For $z\le2m(\log m)^d$,
+Lemma~\ref{lem:uniform-primes} bounds the prime sum by $O_d(\ell_m)$,
+whereas $k=m-1$. Henriot's estimates for polynomial values, with the
+corrected local densities \cite{Henriot,HenriotErr}, handle a varying
+discriminant. Their constants depend on growth parameters that would
+vary if one weighted each prime factor by a multiple of $m/\ell_m$.
 
-Two recent preprints concern especially close weights.
-Hao \cite[Theorem~1.2 and Lemma~3.1]{Hao2026} proves
+Pouly \cite[Lemma~2.1 and eq.~(8)]{Pouly2026} uses the same absolute
+Fourier factors on $n,n+2$, summing over all factor counts. His
+finite-scale estimate uses exponent $2$ in each frequency, and the
+limiting transform admits exponent $4/\pi$. Here the frequency can
+grow with the factor count. We need the coefficient $4/\pi$ in
+\eqref{eq:uniform-primes} before taking a limit in $N$, since a
+fixed multiplicative loss in the leading coefficient would survive
+taking roots.
+
+Hao \cite[Theorem~1.2]{Hao2026} proves
 geometrically weighted absolute moment estimates for moving
 cutoffs on specified samples, including a shifted-prime sample.
 For $\sigma\le1/10$ his Theorem~1.2 already gives a geometric tail
@@ -82,14 +97,21 @@ pairing complementary subsets gives $f(n)=\int 2b W_{1,b}(n)\,d\nu(s)$
 in his notation, where $b=1/2-|s|$. Here $2/5\le b\le1/2$, so one
 can integrate his bound (1.4) at $u=1$ with both the weight index
 and the moment order equal to one. The odd layers above one vanish.
-His proof of Lemma~3.1
-also gives a route to \eqref{eq:uniform-primes}, as explained below.
-We include an independent Euler product proof to track the leading
-constant in the arithmetic tail.
-Wakid \cite[Theorem~1.1, eq.~(8)]{Wakid2026} bounds geometric
-truncation errors for a composite correlation with a coprimality
-restriction and a small-prime cutoff. In \eqref{eq:Q} we allow
-shared primes and seek the exact constant at factorial scale.
+In the proof of Lemma~2.2, Hao applies Lemma~2.1 to sieve for the
+largest prime factor. His proof of Lemma~3.1 gives a route to
+\eqref{eq:uniform-primes}. We use an Euler product proof below
+to track the leading constant.
+
+Wakid \cite[Theorem~2.1, eq.~(19)]{Wakid2026} obtains geometric
+decay for the absolute tail of a composite correlation with the
+square-root cutoff. He uses a smooth window on coprime pairs and
+truncates by the number of distinct prime factors of their product.
+His Theorem~1.1, eq.~(8), also accounts for a least-prime cutoff.
+For $\nu=\delta_0$ his composite weight is $(\log n)e(n)$.
+In \eqref{eq:Q} we truncate by the larger of the two counts and
+allow common prime factors. Smoothing the divisor cutoff changes the
+composite weight, so the absolute estimates for a smoothed weight
+do not by themselves control the original signed correlation.
 
 \subsection{Outline of the argument}
 For the lower bound, fixing $m-2$ small coordinates leaves an

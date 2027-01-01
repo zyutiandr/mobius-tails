@@ -51,36 +51,42 @@ and logarithmic regularity\par}
   \if\relax\detokenize\expandafter{\Affiliation}\relax\else\vspace{3pt}{\small\Affiliation\par}\fi
   \if\relax\detokenize\expandafter{\AuthorEmail}\relax\else{\small\href{mailto:\AuthorEmail}{\AuthorEmail}\par}\fi
 \fi
-\vspace{9pt}{\small\scshape Research draft v0.1\enspace $\cdot$\enspace 31 December 2026%
+\vspace{9pt}{\small\scshape Revised preprint\enspace $\cdot$\enspace 1 January 2027%
   \enspace $\cdot$\enspace \href{https://creativecommons.org/licenses/by-nc-nd/4.0/}{\normalfont\footnotesize CC BY-NC-ND 4.0}\par}
 \end{center}
 \begin{abstract}
-We study a M\"obius divisor sum on squarefree integers with cutoff
-exponent $1/2+s$, averaged over $s$ against a fixed symmetric probability
-measure on $[-\sigma,\sigma]$, $0<\sigma<1/2$.
-Write $J_m$ for the limiting absolute mass at factor count $m$ and
-$I_K=\sum_{m\ge K}J_m$.
-We prove that, as $K$ tends to infinity through even integers,
-the upper limit of $(K! I_K)^{1/K}/\log\log K$ is $4a/\pi$. Here
-$a$ is the infimum of the $p>1$ for which the measure has a density
+How much can a fixed smoothing of a square-root cutoff reduce the
+absolute tail of a M\"obius divisor sum? We average the cutoff exponent
+$1/2+s$ against a symmetric probability measure $\nu$ supported on
+$[-\sigma,\sigma]$, $0<\sigma<1/2$. Let $J_m$ be the limiting absolute
+mass on squarefree integers with $m$ prime factors and let
+$I_K=\sum_{m\ge K}J_m$. We prove that
+\[
+ \limsup_{\substack{K\to\infty\\2\mid K}}
+ \frac{(K!I_K)^{1/K}}{\log\log K}=\frac{4}{\pi}a_\nu .
+\]
+Here $a_\nu$ is the infimum of the $p>1$ for which $\nu$ has a density
 $u\in C_c^\infty(\mathbb R)$ satisfying
 $\|u^{(j)}\|_\infty\le AB^j j![\log(e+j)]^{pj}$ for all $j\ge0$
-and some $A,B>0$, with $\inf\varnothing=+\infty$. The same formula
-holds for $J_K$. We also study normalized absolute correlations on
-$n+r=N$ in the middle third, retaining pairs for which at least one
-factor count is at least $K$. With or without the prime layer, we obtain
-the same constant if, for each $K$, we first take either the upper limit
-as even $N\to\infty$ or the supremum over even $N\ge12$.
-A single Fourier coefficient gives the continuous lower bound.
-The arithmetic upper bound uses a sieve allowing common prime factors.
-The minimum over fixed measures is $4/\pi$. Even at this minimum the
-normalized quantities can have lower limit zero, with a positive Fourier
-transform whose derivative is strictly negative on the positive half-line.
+and some $A,B>0$, with $\inf\varnothing=+\infty$.
+The same formula holds for $J_K$ and for normalized absolute
+correlations on $n+r=N$ in the middle third, retaining pairs whose
+larger factor count is at least $K$. In the correlation formula one
+may first take either the supremum over even $N\ge12$ or the upper
+limit as even $N\to\infty$. Common prime factors are allowed, and the
+constant persists after removing the prime layer. The minimum over
+fixed measures is $4/\pi$. We construct two minimizers with positive,
+strictly decreasing Fourier transforms on $(0,\infty)$. Along even $K$ all six
+normalized quantities converge for one minimizer and have lower limit
+zero for the other.
 \end{abstract}
 \noindent{\small\textit{2020 Mathematics Subject Classification.}
 Primary 11N36, 11N37. Secondary 42A38, 26E10.\par}
 \noindent{\small\textit{Keywords.}
 M\"obius divisor sums, finite differences, Fourier decay, sieve weights.\par}
+\noindent{\small\textit{Earlier version.}
+\href{https://doi.org/10.5281/zenodo.25824426}{Zenodo, v0.1 (doi:10.5281/zenodo.25824426)}.
+For the use of AI see p.~\pageref{sec:ai}.\par}
 \input{introduction}
 \input{background}
 \input{continuous}
@@ -92,11 +98,12 @@ M\"obius divisor sums, finite differences, Fourier decay, sieve weights.\par}
 
 \clearpage
 \pdfbookmark[1]{Use of generative AI}{ai-note}
-\section*{Use of generative AI}
-Under the author's direction, OpenAI's ChatGPT developed the mathematical
-arguments, searched the literature and drafted the full manuscript. AI
-checks included separate derivations and searches for counterexamples.
-This draft makes no claim of independent human verification of the proofs.
+\section*{Use of generative AI}\label{sec:ai}
+Under the author's direction, OpenAI's ChatGPT developed the
+mathematical arguments, searched the literature, and wrote and
+revised the manuscript. AI-assisted checks included separate
+derivations and attempts to find counterexamples. The proofs have
+not been formally verified, and no independent human review is claimed.
 \pdfbookmark[1]{References}{ref-list}
 \begingroup
 \small

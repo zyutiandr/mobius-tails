@@ -101,6 +101,39 @@ Both choices give $a_\nu=p$ by \eqref{eq:index}. Only the first
 satisfies \eqref{eq:regularity-decay} at $p$.
 \end{proof}
 
+\begin{corollary}\label{cor:convergent}
+For each measure in Lemma~\ref{lem:widths}, $a_\nu=p$ and
+\[
+  \lim_{\substack{K\to\infty\\2\mid K}}\mathcal R_K(Z)=\kappa p
+  \qquad\text{for every $Z$ in \eqref{eq:six}.}
+\]
+In particular, $p=1$ and $r=2$ give a limit of $4/\pi$.
+\end{corollary}
+\begin{proof}
+Equation~\eqref{eq:width-decay} gives $a_\nu=p$ by \eqref{eq:index}.
+Theorems~\ref{thm:continuous} and~\ref{thm:arithmetic} therefore
+give the upper limit. For the lower limit, fix $0<\delta<\alpha$
+and choose, at every sufficiently large even $K$,
+\[
+ t=K(\log K)^p\ell_K^{\,r-1}.
+\]
+Since $\log t\sim\log K$ and $\log\log t\sim\ell_K$, we have
+$\lambda(t)=O_{c,p,r}(K/\ell_K)=o(K)$ and
+\[
+ \log\frac{\delta t}{K-2}
+   =p\ell_K+(r-1)\log\ell_K+O_\delta(1).
+\]
+Consequently $(4|\phi(t)|/t^2)^{1/K}=1+o(1)$. Using
+$U(R)=\kappa\log R+O(1)$ in \eqref{eq:single-frequency} gives
+\[
+ T_K(J)\ge (1+o(1))\,U\left(\frac{\delta t}{K-2}\right)^{1-2/K}
+          =(\kappa p+o(1))\ell_K .
+\]
+The remaining lower bounds follow from \eqref{eq:avlower} and
+\eqref{eq:uniform-J2}, since
+$M_K^g\ge P_K^g\ge(\alpha/3)I_K\ge(\alpha/3)J_K$ for $g=f,e$.
+\end{proof}
+
 \subsection{Uniform control on a block of factor counts}
 From now on let $\nu_0$ denote the measure of Lemma~\ref{lem:widths}
 with $p=1$, $r=2$ and $\sum b_i=\sigma/2$.

@@ -485,7 +485,7 @@ For the present contribution this replaces $W^{m-1}$ by at most
 \]
 using \eqref{eq:uniform-range}. After multiplication by $m!$,
 taking the $m$th root and dividing by $\ell_m$, we get
-$O_\varepsilon(\ell_m^{-\varepsilon/16})$.
+$O_{C_0,\varepsilon}(\ell_m^{-\varepsilon/16})$.
 
 It remains to consider $n$ with fewer than $\varepsilon m/4$
 large prime factors and fewer than $\varepsilon m/8$ prime
@@ -530,14 +530,14 @@ For large $m$ we have
  \frac{m!}{s!\,t!}\le 2^{s+t}\frac{m!}{(s+t)!}
  \le 4^m m^{1-\varepsilon m/8}.
 \]
-Multiplying by $m!$ and taking the $m$th root gives $O_\varepsilon((\log m)^2m^{-\varepsilon/8+1/m})$.
+Multiplying by $m!$ and taking the $m$th root gives $O_{C_0,\varepsilon}((\log m)^2m^{-\varepsilon/8+1/m})$.
 There are at most $(m+1)^2$ choices of $s,t$. Summing over
 them proves \eqref{eq:uniform-double}.
 
 \subsection{The sharp bound and summation over levels}
 
 \begin{proof}[Proof of the upper bound in Theorem~\ref{thm:arithmetic}]
-Assume $a_\nu<\infty$. Fix $d>a_\nu$ and choose
+Assume $a_\nu<\infty$. Fix $0<\varepsilon<1$ and $d>a_\nu$. Choose
 $B=m(\log m)^d$, so that \eqref{eq:envelope} holds for all large
 $m$ and we may take $C_0=d$. By \eqref{eq:uniform-double} it
 remains to bound the contribution with $\Omega(n)=m$ and
@@ -550,7 +550,10 @@ of the admissible prime $p$. Put
 \[
  H=\frac{m}{\ell_m},\qquad k=m-1.
 \]
-Insert $e^H a^{-H/L}$ in \eqref{eq:uniform-reduce}.
+Take $m$ large enough that $k>1$ and $\varepsilon m>1$.
+The integrand defining $G(a)$ is $O_{m,N}(z^{k-2})$ near zero,
+since $k$ factors of $\chi$ remain. Apply \eqref{eq:uniform-reduce}
+with $J=\lceil\varepsilon m\rceil-1$ and insert $e^H a^{-H/L}$.
 After exchanging the nonnegative sum and integral and allowing
 all ordered $k$-tuples of primes we get
 \begin{equation}\label{eq:uniform-integral}
