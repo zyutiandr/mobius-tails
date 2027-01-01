@@ -3,6 +3,7 @@ license: CC-BY-NC-ND-4.0
 message: "Please cite the revised preprint using the preferred citation below."
 title: "Absolute tails of smoothed Möbius divisor sums and logarithmic regularity"
 version: "0.2"
+doi: "10.5281/zenodo.25864520"
 date-released: "2027-01-01"
 url: "https://zyutiandr.github.io/mobius-tails.html"
 authors:
@@ -21,6 +22,7 @@ preferred-citation:
     - family-names: Zhang
       given-names: Yutian
       affiliation: Linearism Ltd
+  doi: "10.5281/zenodo.25864520"
   year: 2027
   version: "0.2"
   notes: "Revised preprint v0.2, 1 January 2027, 26 pages."

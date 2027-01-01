@@ -3,7 +3,7 @@
 **Yutian Zhang** · Linearism Ltd  
 Revised preprint v0.2 · 1 January 2027 · 26 pages
 
-[Read the paper (PDF)](Zhang-Mobius-Tails-v0.2.pdf) · [LaTeX source](main.tex) · [Citation](CITATION.cff)
+[Read the paper (PDF)](Zhang-Mobius-Tails-v0.2.pdf) · [LaTeX source](main.tex) · [Citation](CITATION.cff) · [Zenodo DOI 10.5281/zenodo.25864520](https://doi.org/10.5281/zenodo.25864520)
 
 ## How much can a fixed smoothing reduce the tail?
 
@@ -48,7 +48,7 @@ The result is `main.pdf`. The bibliography is included in [references.tex](refer
 
 ## Citation and feedback
 
-Zhang, Yutian. *Absolute tails of smoothed Möbius divisor sums and logarithmic regularity*. Revised preprint v0.2, 1 January 2027.
+Zhang, Yutian. *Absolute tails of smoothed Möbius divisor sums and logarithmic regularity*. Revised preprint v0.2, 1 January 2027. Zenodo. [https://doi.org/10.5281/zenodo.25864520](https://doi.org/10.5281/zenodo.25864520)
 
 [Paper page and BibTeX](https://zyutiandr.github.io/mobius-tails.html) · [Earlier version, v0.1 (Zenodo)](https://doi.org/10.5281/zenodo.25824426)
 
